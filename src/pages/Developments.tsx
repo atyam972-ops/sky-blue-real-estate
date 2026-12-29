@@ -14,6 +14,7 @@ import { Photo } from '../components/Photo'
 import { Reveal } from '../components/Reveal'
 import { Chip, Segmented } from '../components/Segmented'
 import { DEVELOPMENTS, type Development } from '../content'
+import { L, useLang } from '../i18n'
 import { cx } from '../lib/cx'
 import { count, money, shortMoney } from '../lib/format'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
@@ -22,6 +23,7 @@ import { NotFound } from './NotFound'
 const STAGES = ['All', 'Pre-sale', 'Under construction', 'Move-in ready'] as const
 
 export function Developments() {
+  const { t, lang } = useLang()
   useDocumentTitle('New homes')
   const [params, setParams] = useSearchParams()
   const stage = (STAGES as readonly string[]).includes(params.get('stage') ?? '') ? (params.get('stage') as (typeof STAGES)[number]) : 'All'
@@ -33,21 +35,21 @@ export function Developments() {
   return (
     <>
       <PageHero
-        title="New homes"
-        lead="Pre-sales and move-in-ready homes in buildings we represent. Register once and you hear about price lists and releases before they are public."
+        title={t('New homes')}
+        lead={t('Pre-sales and move-in-ready homes in buildings we represent. Register once and you hear about price lists and releases before they are public.')}
       />
       <Section className="pt-10 sm:pt-14">
         <Container>
           <div className="mb-10 grid grid-cols-2 gap-6 sm:grid-cols-4">
-            <Stat value={String(DEVELOPMENTS.length)} label="Developments on sale" />
-            <Stat value={count(totals.homes)} label="Homes across them" />
-            <Stat value={String(totals.available)} label="Released and available" />
-            <Stat value={shortMoney(Math.min(...DEVELOPMENTS.map((d) => d.from)))} label="Prices from" />
+            <Stat value={String(DEVELOPMENTS.length)} label={t('Developments on sale')} />
+            <Stat value={count(totals.homes)} label={t('Homes across them')} />
+            <Stat value={String(totals.available)} label={t('Released and available')} />
+            <Stat value={shortMoney(Math.min(...DEVELOPMENTS.map((d) => d.from)), lang)} label={t('Prices from')} />
           </div>
-          <div role="group" aria-label="Filter by stage" className="mb-10 flex flex-wrap gap-2">
+          <div role="group" aria-label={t('Filter by stage')} className="mb-10 flex flex-wrap gap-2">
             {STAGES.map((s) => (
               <Chip key={s} active={stage === s} onClick={() => setParams(s === 'All' ? {} : { stage: s }, { preventScrollReset: true })}>
-                {s}
+                {t(s)}
               </Chip>
             ))}
           </div>
@@ -60,7 +62,11 @@ export function Developments() {
               ))}
             </div>
           ) : (
-            <EmptyState title="Nothing at this stage right now" body="Register with our new homes team to hear about the next launch." action={<Button onClick={() => setParams({})}>Show all</Button>} />
+            <EmptyState
+              title={t('Nothing at this stage right now')}
+              body={t('Register with our new homes team to hear about the next launch.')}
+              action={<Button onClick={() => setParams({})}>{t('Show all')}</Button>}
+            />
           )}
         </Container>
       </Section>
@@ -77,31 +83,31 @@ export function DevelopmentDetail() {
 }
 
 function DevelopmentBody({ d }: { d: Development }) {
+  const { t, lang } = useLang()
   const [beds, setBeds] = useState<'all' | '1' | '2' | '3'>('all')
   const [onlyAvailable, setOnlyAvailable] = useState(false)
   const [unitId, setUnitId] = useState<string | null>(null)
   const [registerOpen, setRegisterOpen] = useState(false)
   const units = useMemo(() => d.units.filter((u) => (beds === 'all' || u.beds === Number(beds)) && (!onlyAvailable || u.status === 'available')), [d.units, beds, onlyAvailable])
   const unit = d.units.find((u) => u.id === unitId)
+  const ar = lang === 'ar'
   return (
     <>
       <div className="bg-signal">
         <Header />
         <Container className="pt-8 pb-10 sm:pt-12">
           <Link to="/developments" className="link-line inline-flex min-h-10 items-center gap-1.5 text-[0.9375rem]">
-            <ArrowLeft className="size-4" aria-hidden /> All new homes
+            <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden /> {t('All new homes')}
           </Link>
           <div className="mt-4 grid gap-6 lg:grid-cols-[1fr_minmax(0,24rem)] lg:items-end">
             <div>
-              <p className="text-lead">
-                {d.area}, {d.stage.toLowerCase()}
-              </p>
-              <h1 className="font-display text-display -ml-[0.05em] mt-2 animate-rise">{d.name}</h1>
+              <p className="text-lead">{ar ? `${t(d.area)}، ${t(d.stage)}` : `${d.area}, ${d.stage.toLowerCase()}`}</p>
+              <h1 className="font-display text-display -ml-[0.05em] mt-2 animate-rise">{t(d.name)}</h1>
             </div>
             <div className="space-y-4 lg:pb-3">
-              <p className="text-lead">{d.summary}</p>
+              <p className="text-lead">{t(d.summary)}</p>
               <Button onClick={() => setRegisterOpen(true)} size="lg">
-                Register interest
+                {t('Register interest')}
               </Button>
             </div>
           </div>
@@ -114,29 +120,29 @@ function DevelopmentBody({ d }: { d: Development }) {
           <div className="min-w-0 space-y-12">
             <dl className="grid grid-cols-2 gap-6 sm:grid-cols-4">
               {[
-                ['From', shortMoney(d.from)],
-                ['Homes', String(d.homes)],
+                ['From', shortMoney(d.from, lang)],
+                ['Total homes', String(d.homes)],
                 ['Storeys', String(d.storeys)],
-                ['Completion', d.completion],
+                ['Completion', t(d.completion)],
               ].map(([k, v]) => (
                 <div key={k} className="border-t border-ink pt-3">
-                  <dt className="text-sm text-muted">{k}</dt>
+                  <dt className="text-sm text-muted">{t(k)}</dt>
                   <dd className="mt-1 text-xl font-medium tracking-[-0.02em]">{v}</dd>
                 </div>
               ))}
             </dl>
             <div className="max-w-[62ch] space-y-4 text-ink-2">
               {d.description.map((p, i) => (
-                <p key={i}>{p}</p>
+                <p key={i}>{t(p)}</p>
               ))}
               <p className="text-sm text-muted">
-                Developer: {d.developer}. Architect: {d.architect}.
+                {L(lang, `Developer: ${d.developer}. Architect: ${d.architect}.`, `${t('Developer')}: ${t(d.developer)}. ${t('Architect')}: ${t(d.architect)}.`)}
               </p>
             </div>
 
             <div>
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-2xl font-medium tracking-[-0.03em]">Released homes</h2>
+                <h2 className="text-2xl font-medium tracking-[-0.03em]">{t('Released homes')}</h2>
                 <div className="flex flex-wrap items-center gap-4">
                   <Segmented
                     label="Bedrooms"
@@ -155,16 +161,16 @@ function DevelopmentBody({ d }: { d: Development }) {
               </div>
               {units.length ? (
                 <div className="relative overflow-x-auto">
-                  <table className="w-full min-w-[34rem] text-left text-[0.9375rem]">
+                  <table className="w-full min-w-[34rem] text-start text-[0.9375rem]">
                     <thead>
                       <tr className="border-b border-ink text-sm text-muted">
-                        <th scope="col" className="py-2.5 font-normal">Home</th>
-                        <th scope="col" className="py-2.5 font-normal">Plan</th>
-                        <th scope="col" className="py-2.5 font-normal">Beds</th>
-                        <th scope="col" className="py-2.5 text-right font-normal">Size</th>
-                        <th scope="col" className="py-2.5 text-right font-normal">Price</th>
-                        <th scope="col" className="py-2.5 pl-4 font-normal">
-                          <span className="sr-only">Status and action</span>
+                        <th scope="col" className="py-2.5 font-normal">{t('Home')}</th>
+                        <th scope="col" className="py-2.5 font-normal">{t('Plan')}</th>
+                        <th scope="col" className="py-2.5 font-normal">{t('Beds')}</th>
+                        <th scope="col" className="py-2.5 text-end font-normal">{t('Size')}</th>
+                        <th scope="col" className="py-2.5 text-end font-normal">{t('Price')}</th>
+                        <th scope="col" className="py-2.5 ps-4 font-normal">
+                          <span className="sr-only">{t('Status and action')}</span>
                         </th>
                       </tr>
                     </thead>
@@ -173,21 +179,21 @@ function DevelopmentBody({ d }: { d: Development }) {
                         <tr key={u.id} className={cx('border-b border-line-strong', u.status === 'sold' && 'text-muted')}>
                           <th scope="row" className="py-3 font-medium tabular">
                             {u.id}
-                            <span className="block text-xs font-normal text-muted">Floor {u.floor}</span>
+                            <span className="block text-xs font-normal text-muted">{L(lang, `Floor ${u.floor}`, `الدور ${u.floor}`)}</span>
                           </th>
                           <td className="py-3">{u.plan}</td>
                           <td className="py-3 tabular">
-                            {u.beds} bd, {u.baths} ba
+                            {L(lang, `${u.beds} bd, ${u.baths} ba`, `${u.beds} غرف، ${u.baths} حمام`)}
                           </td>
-                          <td className="py-3 text-right tabular">{count(u.sqft)} sq ft</td>
-                          <td className={cx('py-3 text-right tabular', u.status === 'sold' && 'line-through')}>{money(u.price)}</td>
-                          <td className="py-3 pl-4 text-right">
+                          <td className="py-3 text-end tabular">{count(u.sqft)} m²</td>
+                          <td className={cx('py-3 text-end tabular', u.status === 'sold' && 'line-through')}>{money(u.price, lang)}</td>
+                          <td className="py-3 ps-4 text-end">
                             {u.status === 'available' ? (
-                              <Button size="sm" variant="outline" onClick={() => setUnitId(u.id)} aria-label={`Enquire about ${u.id}`}>
-                                Enquire
+                              <Button size="sm" variant="outline" onClick={() => setUnitId(u.id)} aria-label={L(lang, `Enquire about ${u.id}`, `استفسر عن ${u.id}`)}>
+                                {t('Enquire')}
                               </Button>
                             ) : (
-                              <Badge tone={u.status === 'reserved' ? 'line' : 'paper'}>{u.status === 'reserved' ? 'Reserved' : 'Sold'}</Badge>
+                              <Badge tone={u.status === 'reserved' ? 'line' : 'paper'}>{t(u.status === 'reserved' ? 'Reserved' : 'Sold')}</Badge>
                             )}
                           </td>
                         </tr>
@@ -196,43 +202,63 @@ function DevelopmentBody({ d }: { d: Development }) {
                   </table>
                 </div>
               ) : (
-                <EmptyState title="No homes match" body="Try another bedroom count, or register to hear about the next release." />
+                <EmptyState title={t('No homes match')} body={t('Try another bedroom count, or register to hear about the next release.')} />
               )}
             </div>
 
             <div className="grid gap-10 sm:grid-cols-2">
               <div>
-                <h2 className="mb-4 text-2xl font-medium tracking-[-0.03em]">Amenities</h2>
+                <h2 className="mb-4 text-2xl font-medium tracking-[-0.03em]">{t('Amenities')}</h2>
                 <ul className="space-y-2.5">
                   {d.amenities.map((a) => (
                     <li key={a} className="border-b border-line pb-2.5">
-                      {a}
+                      {t(a)}
                     </li>
                   ))}
                 </ul>
               </div>
               <div>
-                <h2 className="mb-4 text-2xl font-medium tracking-[-0.03em]">Deposit schedule</h2>
+                <h2 className="mb-4 text-2xl font-medium tracking-[-0.03em]">{t('Deposit schedule')}</h2>
                 <ol className="space-y-2.5">
                   {d.deposit.map((a, i) => (
                     <li key={a} className="flex gap-3 border-b border-line pb-2.5">
                       <span className="text-muted tabular">{i + 1}</span>
-                      {a}
+                      {t(a)}
                     </li>
                   ))}
                 </ol>
               </div>
             </div>
-            <AgentMini id="yuna-okafor-lin" className="border-t border-ink pt-6" />
+            <AgentMini id="nour-haddad" className="border-t border-ink pt-6" />
           </div>
         </Container>
       </Section>
 
-      <Modal open={!!unit} onClose={() => setUnitId(null)} title={unit ? `Enquire about ${unit.id}` : ''} description={unit ? `${d.name}, ${unit.beds} bedrooms, ${count(unit.sqft)} sq ft, ${money(unit.price)}` : undefined}>
-        {unit && <EnquiryForm kind="interest" subject={`${d.name} ${unit.id}`} to="Yuna Okafor-Lin" developmentId={d.id} unitId={unit.id} submitLabel="Send enquiry" messageLabel="Questions about this home" />}
+      <Modal
+        open={!!unit}
+        onClose={() => setUnitId(null)}
+        title={unit ? L(lang, `Enquire about ${unit.id}`, `استفسر عن ${unit.id}`) : ''}
+        description={unit ? L(lang, `${d.name}, ${unit.beds} bedrooms, ${count(unit.sqft)} m², ${money(unit.price)}`, `${t(d.name)}، ${unit.beds} غرف، ${count(unit.sqft)} م²، ${money(unit.price, 'ar')}`) : undefined}
+      >
+        {unit && (
+          <EnquiryForm
+            kind="interest"
+            subject={L(lang, `${d.name} ${unit.id}`, `${t(d.name)} ${unit.id}`)}
+            to="Nour Haddad"
+            developmentId={d.id}
+            unitId={unit.id}
+            submitLabel="Send enquiry"
+            messageLabel="Questions about this home"
+          />
+        )}
       </Modal>
-      <Modal open={registerOpen} onClose={() => setRegisterOpen(false)} title={`Register for ${d.name}`} description="Price lists, floor plans and release dates, before they are public.">
-        <EnquiryForm kind="interest" subject={d.name} to="Yuna Okafor-Lin" developmentId={d.id} submitLabel="Register interest" messageLabel="What are you looking for?" />
+      <Modal
+        open={registerOpen}
+        onClose={() => setRegisterOpen(false)}
+        title={L(lang, `Register for ${d.name}`, `سجّل اهتمامك في ${t(d.name)}`)}
+        description={t('Price lists, floor plans and release dates, before they are public.')}
+      >
+        <EnquiryForm kind="interest" subject={L(lang, d.name, t(d.name))} to="Nour Haddad" developmentId={d.id} submitLabel="Register interest" messageLabel="What are you looking for?" />
       </Modal>
     </>
   )

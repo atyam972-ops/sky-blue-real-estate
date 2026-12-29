@@ -4,30 +4,31 @@
    uses is declared here and documented live at /styleguide. */
 @theme {
   --font-sans: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
 
-  /* Paper and ink */
-  --color-paper: #f2f1ee;
-  --color-surface: #fbfaf8;
-  --color-stone: #e4e2dd;
-  --color-line: #d3d0ca;
-  --color-line-strong: #a9a59e;
-  --color-ink: #141414;
-  --color-ink-2: #2b2b2b;
-  --color-muted: #5a5853;
-  --color-faint: #8d8a84;
-  /* The black search bar and footer */
-  --color-night: #1b1b1b;
-  --color-night-2: #2a2a2a;
-  --color-night-line: #444341;
-  --color-night-muted: #b3b1ac;
-  /* Signal red. `signal` is the hero field and fills; it carries ink text at
-     AA. `signal-deep` is the text-bearing red on paper. */
-  --color-signal: #e04a33;
-  --color-signal-deep: #b52b18;
-  --color-signal-soft: #f7ddd6;
+  /* Paper and ink, cooled a touch to sit with the sky blue */
+  --color-paper: #f1f4f6;
+  --color-surface: #fbfcfd;
+  --color-stone: #e2e8ed;
+  --color-line: #d1dae1;
+  --color-line-strong: #a2b1bd;
+  --color-ink: #10202f;
+  --color-ink-2: #263a4c;
+  --color-muted: #54687a;
+  --color-faint: #8596a4;
+  /* The deep navy search bar and footer, taken from the office wall sign */
+  --color-night: #16283a;
+  --color-night-2: #223a52;
+  --color-night-line: #3a536b;
+  --color-night-muted: #a9bccd;
+  /* Sky Blue. `signal` is the hero field and fills; it carries ink text at
+     AA. `signal-deep` is the text-bearing blue on paper. */
+  --color-signal: #7fbbdf;
+  --color-signal-deep: #1f5f8b;
+  --color-signal-soft: #dcecf7;
   --color-success: #2f6b48;
-  --color-danger: #b52b18;
-  --color-scrim: #0d0d0d;
+  --color-danger: #b3261e;
+  --color-scrim: #0b1622;
 
   --text-2xs: 0.6875rem;
   --text-mega: clamp(4.25rem, 0.6rem + 13.6vw, 13.25rem);
@@ -77,8 +78,8 @@
     to { background-position: 200% 0; }
   }
   @keyframes pulse-pin {
-    0% { box-shadow: 0 0 0 0 rgb(224 74 51 / 0.55); }
-    100% { box-shadow: 0 0 0 14px rgb(224 74 51 / 0); }
+    0% { box-shadow: 0 0 0 0 rgb(127 187 223 / 0.55); }
+    100% { box-shadow: 0 0 0 14px rgb(127 187 223 / 0); }
   }
 }
 
@@ -133,6 +134,16 @@
   }
   img {
     user-select: none;
+  }
+  /* Arabic: use the Arabic face and never letter-space (it breaks joining). */
+  html[dir='rtl'] body {
+    font-family: var(--font-arabic);
+  }
+  html[dir='rtl'] :where(h1, h2, h3, h4, p, a, span, li, button, label, dt, dd, th, td, legend, select, input, textarea) {
+    letter-spacing: 0 !important;
+  }
+  html[dir='rtl'] .font-display {
+    letter-spacing: 0;
   }
   @media (prefers-reduced-motion: reduce) {
     *,

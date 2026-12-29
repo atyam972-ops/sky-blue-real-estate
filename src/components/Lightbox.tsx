@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 
 import { IMAGES, type ImageKey } from '../content'
+import { useLang } from '../i18n'
 import { IconButton } from './Button'
 import { useFocusTrap } from './Modal'
 
@@ -16,6 +17,7 @@ export function Lightbox({ images, index, onClose, onIndex }: { images: ImageKey
 
 function Panel({ images, index, onClose, onIndex }: { images: ImageKey[]; index: number; onClose: () => void; onIndex: (i: number) => void }) {
   const ref = useRef<HTMLDivElement>(null)
+  const { t, lang } = useLang()
   useFocusTrap(true, ref, onClose)
   const go = (d: number) => onIndex((index + d + images.length) % images.length)
   useEffect(() => {
@@ -32,7 +34,7 @@ function Panel({ images, index, onClose, onIndex }: { images: ImageKey[]; index:
       ref={ref}
       role="dialog"
       aria-modal="true"
-      aria-label={`Photo ${index + 1} of ${images.length}`}
+      aria-label={lang === 'ar' ? `صورة ${index + 1} من ${images.length}` : `Photo ${index + 1} of ${images.length}`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -42,7 +44,7 @@ function Panel({ images, index, onClose, onIndex }: { images: ImageKey[]; index:
         <p className="text-sm text-night-muted tabular">
           {index + 1} / {images.length}
         </p>
-        <IconButton aria-label="Close photos" tone="light" onClick={onClose} data-autofocus>
+        <IconButton aria-label={t('Close photos')} tone="light" onClick={onClose} data-autofocus>
           <X className="size-5" />
         </IconButton>
       </div>
@@ -50,16 +52,16 @@ function Panel({ images, index, onClose, onIndex }: { images: ImageKey[]; index:
         <motion.img key={img.src} src={img.src} alt={img.alt} initial={{ opacity: 0.2 }} animate={{ opacity: 1 }} className="max-h-full max-w-full object-contain" />
         {images.length > 1 && (
           <>
-            <IconButton aria-label="Previous photo" tone="light" onClick={() => go(-1)} className="absolute top-1/2 left-2 -translate-y-1/2 bg-night/70 sm:left-6">
+            <IconButton aria-label={t('Previous photo')} tone="light" onClick={() => go(-1)} className="absolute top-1/2 left-2 -translate-y-1/2 bg-night/70 sm:left-6">
               <ChevronLeft className="size-6" />
             </IconButton>
-            <IconButton aria-label="Next photo" tone="light" onClick={() => go(1)} className="absolute top-1/2 right-2 -translate-y-1/2 bg-night/70 sm:right-6">
+            <IconButton aria-label={t('Next photo')} tone="light" onClick={() => go(1)} className="absolute top-1/2 right-2 -translate-y-1/2 bg-night/70 sm:right-6">
               <ChevronRight className="size-6" />
             </IconButton>
           </>
         )}
       </div>
-      <p className="px-4 pb-5 text-center text-sm text-night-muted">{img.alt}</p>
+      <p className="px-4 pb-5 text-center text-sm text-night-muted">{t(img.alt)}</p>
     </motion.div>
   )
 }

@@ -10,7 +10,7 @@ export type SavedSearch = { id: string; name: string; search: Search; alert: boo
 export type SentEnquiry = { reference: string; kind: string; subject: string; to: string; createdAt: string; when?: string }
 
 type State = { homes: string[]; searches: SavedSearch[]; enquiries: SentEnquiry[] }
-const KEY = 'crestmoor:saved:v1'
+const KEY = 'skyblue:saved:v1'
 const EMPTY: State = { homes: [], searches: [], enquiries: [] }
 
 function load(): State {

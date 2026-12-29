@@ -24,47 +24,47 @@ const COLOURS: { group: string; items: { name: string; hex: string; use: string 
   {
     group: 'Paper and ink',
     items: [
-      { name: 'paper', hex: '#f2f1ee', use: 'Page' },
-      { name: 'surface', hex: '#fbfaf8', use: 'Cards, inputs' },
-      { name: 'stone', hex: '#e4e2dd', use: 'Placeholders, tracks' },
-      { name: 'line', hex: '#d3d0ca', use: 'Hairlines' },
-      { name: 'line-strong', hex: '#a9a59e', use: 'Input borders' },
-      { name: 'ink', hex: '#141414', use: 'Text, solid buttons' },
-      { name: 'ink-2', hex: '#2b2b2b', use: 'Body copy' },
-      { name: 'muted', hex: '#5a5853', use: 'Secondary text' },
-      { name: 'faint', hex: '#8d8a84', use: 'Placeholders only' },
+      { name: 'paper', hex: '#f1f4f6', use: 'Page' },
+      { name: 'surface', hex: '#fbfcfd', use: 'Cards, inputs' },
+      { name: 'stone', hex: '#e2e8ed', use: 'Placeholders, tracks' },
+      { name: 'line', hex: '#d1dae1', use: 'Hairlines' },
+      { name: 'line-strong', hex: '#a2b1bd', use: 'Input borders' },
+      { name: 'ink', hex: '#10202f', use: 'Text, solid buttons' },
+      { name: 'ink-2', hex: '#263a4c', use: 'Body copy' },
+      { name: 'muted', hex: '#54687a', use: 'Secondary text' },
+      { name: 'faint', hex: '#8596a4', use: 'Placeholders only' },
     ],
   },
   {
     group: 'Night',
     items: [
-      { name: 'night', hex: '#1b1b1b', use: 'Search bar, footer' },
-      { name: 'night-2', hex: '#2a2a2a', use: 'Hover on night' },
-      { name: 'night-line', hex: '#444341', use: 'Lines on night' },
-      { name: 'night-muted', hex: '#b3b1ac', use: 'Labels on night' },
+      { name: 'night', hex: '#16283a', use: 'Search bar, footer' },
+      { name: 'night-2', hex: '#223a52', use: 'Hover on night' },
+      { name: 'night-line', hex: '#3a536b', use: 'Lines on night' },
+      { name: 'night-muted', hex: '#a9bccd', use: 'Labels on night' },
     ],
   },
   {
-    group: 'Signal',
+    group: 'Sky',
     items: [
-      { name: 'signal', hex: '#e04a33', use: 'Hero field, fills; ink text at AA' },
-      { name: 'signal-deep', hex: '#b52b18', use: 'Red text on paper, hovers' },
-      { name: 'signal-soft', hex: '#f7ddd6', use: 'Error and highlight tints' },
+      { name: 'signal', hex: '#7fbbdf', use: 'Hero field, fills; ink text at AA' },
+      { name: 'signal-deep', hex: '#1f5f8b', use: 'Blue text on paper, hovers' },
+      { name: 'signal-soft', hex: '#dcecf7', use: 'Highlight tints' },
       { name: 'success', hex: '#2f6b48', use: 'Confirmations' },
-      { name: 'danger', hex: '#b52b18', use: 'Errors, falling prices' },
-      { name: 'scrim', hex: '#0d0d0d', use: 'Behind dialogs (60%)' },
+      { name: 'danger', hex: '#b3261e', use: 'Errors, falling prices' },
+      { name: 'scrim', hex: '#0b1622', use: 'Behind dialogs (60%)' },
     ],
   },
 ]
 
 const TYPE = [
-  { name: 'text-mega', cls: 'font-display text-mega', sample: 'Crestmoor', note: 'Hero wordmark, about word. 68–212px, -0.055em' },
+  { name: 'text-mega', cls: 'font-display text-mega', sample: 'Sky Blue', note: 'Hero wordmark, about word. 68–212px, -0.055em' },
   { name: 'text-display', cls: 'font-display text-display', sample: 'Listings', note: 'Page and section words. 52–176px' },
   { name: 'text-title', cls: 'font-display text-title tracking-[-0.05em]', sample: 'Similar homes', note: 'Sub-sections. 32–60px' },
   { name: 'text-lead', cls: 'text-lead', sample: 'We help clients find, sell and invest in property.', note: '17–20px, 1.3' },
   { name: 'heading', cls: 'text-2xl font-medium tracking-[-0.03em]', sample: 'Key facts', note: '24px medium' },
   { name: 'body', cls: 'text-base', sample: 'Set back from a quiet crescent behind a screen of mature firs.', note: '16px, 1.5' },
-  { name: 'small', cls: 'text-sm text-muted', sample: 'British Properties, 4821 Woodburn Road', note: '14px muted' },
+  { name: 'small', cls: 'text-sm text-muted', sample: 'Smouha, 12 Ahmed Shawky Street', note: '14px muted' },
   { name: 'label', cls: 'label', sample: 'Number of rooms', note: '13px medium' },
 ]
 
@@ -129,7 +129,7 @@ export function Styleguide() {
   const [seg, setSeg] = useState<'list' | 'map'>('list')
   const [chip, setChip] = useState(true)
   const [time, setTime] = useState('12:00')
-  const [search, setSearch] = useState<Search>({ ...DEFAULT_SEARCH, location: 'vancouver' })
+  const [search, setSearch] = useState<Search>({ ...DEFAULT_SEARCH, location: 'sidi-gaber' })
   const [pin, setPin] = useState<string | null>(LISTINGS[1].id)
   const nav = [
     ['colour', 'Colour'],
@@ -146,7 +146,7 @@ export function Styleguide() {
   ]
   return (
     <>
-      <PageHero title="Style guide" lead="Tokens and components of the Crestmoor Estates template, drawn with the real components. States are pinned with data-force." />
+      <PageHero title="Style guide" lead="Tokens and components of the Sky Blue Real Estate site, drawn with the real components. States are pinned with data-force." />
       <Container className="pb-24">
         <nav aria-label="Style guide sections" className="sticky top-0 z-20 -mx-4 flex gap-1 overflow-x-auto bg-paper/95 px-4 py-3 no-scrollbar sm:mx-0 sm:px-0">
           {nav.map(([id, label]) => (
@@ -176,8 +176,8 @@ export function Styleguide() {
               </div>
             ))}
             <p className="max-w-2xl text-sm text-muted">
-              The reference red (#d32f23) carried black text at 3.0:1. Signal was lightened to #e04a33 so ink text on it passes AA (4.7:1); red text on paper uses
-              signal-deep #b52b18 (5.9:1).
+              The Brand sky blue (#7fbbdf) sits over the deep navy from the office wall sign (#10202f) and carries ink text at AA; blue text on paper uses
+              signal-deep #1f5f8b.
             </p>
           </div>
         </Block>
@@ -253,7 +253,7 @@ export function Styleguide() {
                   {m.name === 'shimmer' ? (
                     <div className="skeleton h-16 w-full" />
                   ) : m.name === 'pulse-pin' ? (
-                    <span className={`${m.cls} inline-block bg-ink px-2.5 py-1.5 text-sm font-semibold text-white`}>$2.48M</span>
+                    <span className={`${m.cls} inline-block bg-ink px-2.5 py-1.5 text-sm font-semibold text-white`}>EGP 4.2M</span>
                   ) : (
                     <span className={`${m.cls} font-display text-5xl`}>Aa</span>
                   )}
@@ -349,10 +349,10 @@ export function Styleguide() {
         <Block id="forms" title="Forms">
           <div className="grid gap-6 md:grid-cols-3">
             <Field label="Default">{(p) => <Input placeholder="Your name" {...p} />}</Field>
-            <Field label="Hover">{(p) => <Input defaultValue="Helena Ward" data-force="hover" {...p} />}</Field>
-            <Field label="Focus">{(p) => <Input defaultValue="Helena Ward" data-force="focus" {...p} />}</Field>
+            <Field label="Hover">{(p) => <Input defaultValue="Mohamed Adel" data-force="hover" {...p} />}</Field>
+            <Field label="Focus">{(p) => <Input defaultValue="Mohamed Adel" data-force="focus" {...p} />}</Field>
             <Field label="Error" error="Enter a valid email address.">
-              {(p) => <Input defaultValue="helena@" {...p} />}
+              {(p) => <Input defaultValue="mohamed@" {...p} />}
             </Field>
             <Field label="Disabled">{(p) => <Input defaultValue="Not editable" disabled {...p} />}</Field>
             <Field label="With hint" hint="Interior living space" optional>
@@ -402,14 +402,14 @@ export function Styleguide() {
           <Row label="Chips">
             <State label="toggle">
               <Chip active={chip} onClick={() => setChip(!chip)}>
-                Waterfront
+                Sea view
               </Chip>
             </State>
             <State label="hover">
               <Chip data-force="hover">Penthouses</Chip>
             </State>
             <State label="focus">
-              <Chip data-force="focus">Condos</Chip>
+              <Chip data-force="focus">Apartments</Chip>
             </State>
           </Row>
           <Row label="Time chips">
@@ -428,10 +428,10 @@ export function Styleguide() {
           <p className="mb-4 text-sm text-muted">The reference's black bar. Fields are native selects; the submit is the search.</p>
           <SearchBar value={search} onChange={setSearch} onSubmit={() => toast('Search submitted')} />
           <div className="on-dark mt-4 grid gap-6 bg-night p-6 sm:grid-cols-4">
-            <BarSelect label="Default" value="vancouver" onChange={() => {}} options={LOCATIONS} />
-            <BarSelect label="Hover" value="vancouver" onChange={() => {}} options={LOCATIONS} data-force="hover" />
-            <BarSelect label="Focus" value="vancouver" onChange={() => {}} options={LOCATIONS} data-force="focus" />
-            <BarSelect label="Disabled" value="vancouver" onChange={() => {}} options={LOCATIONS} disabled />
+            <BarSelect label="Default" value="sidi-gaber" onChange={() => {}} options={LOCATIONS} />
+            <BarSelect label="Hover" value="sidi-gaber" onChange={() => {}} options={LOCATIONS} data-force="hover" />
+            <BarSelect label="Focus" value="sidi-gaber" onChange={() => {}} options={LOCATIONS} data-force="focus" />
+            <BarSelect label="Disabled" value="sidi-gaber" onChange={() => {}} options={LOCATIONS} disabled />
           </div>
         </Block>
 
@@ -479,11 +479,11 @@ export function Styleguide() {
 
         <Block id="data" title="Data">
           <div className="grid gap-10 lg:grid-cols-2">
-            <LineChart title="Price index, 12 months" labels={MONTHS} highlight="coal-harbour" series={AREA_INSIGHTS.map((a) => ({ id: a.id, name: a.name, values: a.index }))} />
+            <LineChart title="Price index, 12 months" labels={MONTHS} highlight="smouha" series={AREA_INSIGHTS.map((a) => ({ id: a.id, name: a.name, values: a.index }))} />
             <div className="space-y-8">
               <div className="grid grid-cols-2 gap-6">
-                <Stat value="$9.8B" label="Sold since 2004" />
-                <Stat value="24" label="Median days to sell" />
+                <Stat value="5.0★" label="Google rating" />
+                <Stat value="47" label="Google reviews" />
               </div>
               <BarList rows={AREA_INSIGHTS.slice(0, 4).map((a, i) => ({ id: a.id, label: a.name, value: a.change, active: i === 1 }))} format={(n) => `${n.toFixed(1)}%`} />
               <div className="flex items-center gap-4 text-sm">
@@ -511,7 +511,7 @@ export function Styleguide() {
             <Button variant="outline" onClick={() => setModal(true)}>
               Open dialog
             </Button>
-            <Button variant="outline" onClick={() => toast('Harbour Penthouse saved')}>
+            <Button variant="outline" onClick={() => toast('Sidi Gaber Penthouse saved')}>
               Show toast
             </Button>
             <Button variant="outline" onClick={() => setPhoto(0)}>
@@ -531,7 +531,7 @@ export function Styleguide() {
         </Block>
       </Container>
 
-      <Modal open={modal} onClose={() => setModal(false)} title="Delete this search?" description="“Kitsilano townhouses” and its alerts will be removed.">
+      <Modal open={modal} onClose={() => setModal(false)} title="Delete this search?" description="“Smouha apartments” and its alerts will be removed.">
         <div className="flex justify-end gap-3">
           <Button variant="ghost" onClick={() => setModal(false)}>
             Keep

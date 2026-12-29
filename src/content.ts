@@ -2,44 +2,67 @@
 // first. Images all go through IMAGES so you can swap in real photography.
 
 export const SITE = {
-  name: 'Crestmoor Estates',
-  short: 'Crestmoor',
-  tagline: 'Property across British Columbia',
-  phone: '+1 604 555 0148',
-  phoneHref: 'tel:+16045550148',
-  email: 'hello@crestmoor.example',
-  licence: 'Licensed brokerage, BC Financial Services Authority #X-20418 (sample)',
-  founded: 2004,
+  name: 'Sky Blue Real Estate',
+  nameAr: 'سكاي بلو للعقارات',
+  short: 'Sky Blue',
+  tagline: 'Property across Alexandria',
+  phone: '010 1689 2598',
+  phoneHref: 'tel:+201016892598',
+  /** WhatsApp number in international format, digits only. */
+  whatsapp: '201016892598',
+  address: 'Building 120, behind the Security Directorate, Ezbet Saad, Sidi Gaber, Alexandria',
+  addressAr: 'عمارة 120، بعد مديرية الأمن، عزبة سعد، سيدي جابر، الإسكندرية',
+  hours: 'Sat–Thu 10 AM–9 PM, Fri 10 AM–6 PM',
+  mapUrl: 'https://www.google.com/maps/place/?q=place_id:ChIJrXFRLszF9RQR_DCa0L2tsqs',
+  rating: '5.0',
+  reviews: 47,
+  credit: 'Designed & developed by Mahmoud Atya Kasem',
 }
+
+/** Photo credits for the Alexandria neighbourhood photographs (Wikimedia Commons). */
+export const PHOTO_CREDITS =
+  'Alexandria photos: Marsupium, Sohila Elshaaer, Ahmed Hesham Medo, Ibrahim El-Mezayen, Sowr, Abdelrhman 1990, Asiatologist, لا روسا, REDTURTLE, Daniel Mayer, Mohamed Mostafa Abdelraheem, meskeen, علاء, Jerrye & Roy Klotz MD, Murat Özsoy, Slyronit, Maher27777 — Wikimedia Commons, CC BY / CC BY-SA.'
 
 /** Every photograph on the site. Replace `src` with your own file in
  *  public/images or any URL, and keep `alt` describing the picture. */
 export const IMAGES = {
-  heroTowers: { src: '/images/hero-towers.webp', alt: 'Two white residential towers and a low apartment block against a red sky' },
+  heroTowers: { src: '/images/hero-towers.webp', alt: 'Two white residential towers and a low apartment block cut out against the page' },
   aboutFacade: { src: '/images/about-facade.webp', alt: 'Looking up at a dark concrete grid facade' },
-  home1: { src: '/images/home-1.webp', alt: 'Cedar and glass house among tall firs at dusk' },
-  home2: { src: '/images/home-2.webp', alt: 'Penthouse terrace looking over the harbour to the mountains' },
-  home3: { src: '/images/home-3.webp', alt: 'Heritage brick townhouses with bay windows on a leafy street' },
-  home4: { src: '/images/home-4.webp', alt: 'Waterfront villa with an infinity pool facing the sea' },
-  home5: { src: '/images/home-5.webp', alt: 'Loft with tall steel windows and exposed brick' },
-  home6: { src: '/images/home-6.webp', alt: 'Row of concrete townhomes with timber screens' },
-  home7: { src: '/images/home-7.webp', alt: 'Glass-fronted ground-floor commercial space' },
-  home8: { src: '/images/home-8.webp', alt: 'Hillside house with glass walls over the city at twilight' },
+  officeSign: { src: '/images/office-sign.jpg', alt: 'Sky Blue Real Estate wall sign with the cloud and house logo on a navy wall' },
+  officeDesk: { src: '/images/office-desk.jpg', alt: 'Inside the Sky Blue Real Estate office: a desk, black leather seating and a patterned rug' },
+  officeView: { src: '/images/office-view.webp', alt: 'View from the Sky Blue Real Estate office over the Sidi Gaber square, palms and streets of Alexandria under a clear blue sky' },
+  officeDesks: { src: '/images/office-desks.webp', alt: 'Inside the Sky Blue Real Estate office: three desks with laptops, a wide window and a red and white rug on a checkered floor' },
+  officeWallSign: { src: '/images/office-wall-sign.webp', alt: 'The Sky Blue Real Estate sign board with the cloud and house logo on a white wall inside the office' },
+  // Real photographs of Alexandria neighbourhoods, used for the listings and
+  // developments. Photographers and licences are listed in PHOTO_CREDITS below.
+  areaSmouhaTower: { src: '/images/area-smouha-tower.webp', alt: 'Modern tower on a Smouha street in Alexandria' },
+  areaSmouhaClub: { src: '/images/area-smouha-club.webp', alt: 'Greens and mosque at Smouha Sporting Club in Alexandria' },
+  areaCornerShop: { src: '/images/area-corner-shop.webp', alt: 'Corner shop on a tree-lined Smouha street in Alexandria' },
+  areaSidiGaberSquare: { src: '/images/area-sidi-gaber-square.webp', alt: 'Sidi Gaber square in Alexandria with its fountain, mosque and apartment towers' },
+  areaSidiGaberBalconies: { src: '/images/area-sidi-gaber-balconies.webp', alt: 'Apartment building with rounded balconies and columns on a Sidi Gaber street' },
+  areaSidiGaberCoast: { src: '/images/area-sidi-gaber-coast.webp', alt: 'Apartment blocks along the Corniche in Sidi Gaber, Alexandria' },
+  areaStationCars: { src: '/images/area-station-cars.webp', alt: 'Cars parked outside Sidi Gaber railway station in Alexandria' },
+  areaStationPlatform: { src: '/images/area-station-platform.webp', alt: 'Platform and tracks at Sidi Gaber railway station in Alexandria' },
+  areaGleemBay: { src: '/images/area-gleem-bay.webp', alt: 'Curving bay and seafront buildings along the Corniche in Gleem, Alexandria' },
+  areaCornicheSeafront: { src: '/images/area-corniche-seafront.webp', alt: 'Seafront buildings on the Corniche near Sidi Gaber and Gleem' },
+  areaCornicheBuildings: { src: '/images/area-corniche-buildings.webp', alt: 'Apartment buildings, palm trees and a microbus on the Alexandria Corniche' },
+  areaCornicheCoast: { src: '/images/area-corniche-coast.webp', alt: 'Apartment blocks along the Alexandria Corniche' },
+  areaHeritageBuilding: { src: '/images/area-heritage-building.webp', alt: 'Historic apartment building with palm trees in Alexandria' },
+  areaRoushdyStreet: { src: '/images/area-roushdy-street.webp', alt: 'Leafy residential street with palm trees in Roushdy, Alexandria' },
+  areaSanStefanoPlaza: { src: '/images/area-san-stefano-plaza.webp', alt: 'San Stefano Grand Plaza towers on the Alexandria seafront' },
+  areaSanStefanoNight: { src: '/images/area-san-stefano-night.webp', alt: 'San Stefano Grand Plaza lit up at night in Alexandria' },
+  areaSanStefanoStreet: { src: '/images/area-san-stefano-street.webp', alt: 'San Stefano towers seen from the Corniche road in Alexandria' },
+  areaSidiBishrSkyline: { src: '/images/area-sidi-bishr-skyline.webp', alt: 'Apartment blocks on the Sidi Bishr beach in Alexandria seen from the sea' },
+  areaSidiBishrCorniche: { src: '/images/area-sidi-bishr-corniche.webp', alt: 'El Geish Road in Sidi Bishr, Alexandria at sunset' },
+  areaMontazaGardens: { src: '/images/area-montaza-gardens.webp', alt: 'The gardens of Montaza Palace in Alexandria' },
+  areaMontazaPalace: { src: '/images/area-montaza-palace.webp', alt: 'Montaza Palace seen from its gardens in Alexandria' },
+  areaMontazaPalaceFront: { src: '/images/area-montaza-palace-front.webp', alt: 'Front view of Montaza Palace in Alexandria' },
+  areaMontazaLighthouse: { src: '/images/area-montaza-lighthouse.webp', alt: 'Lighthouse and bridge at Montaza in Alexandria' },
+  areaBaySunset: { src: '/images/area-bay-sunset.webp', alt: 'Alexandria skyline across the bay at sunset' },
   intLiving: { src: '/images/int-living.webp', alt: 'Double-height living room with a stone fireplace' },
   intKitchen: { src: '/images/int-kitchen.webp', alt: 'Kitchen with a marble island and pendant lights' },
   intBedroom: { src: '/images/int-bedroom.webp', alt: 'Bedroom with linen bedding and a city view' },
   intBath: { src: '/images/int-bath.webp', alt: 'Stone bathtub in front of a window onto trees' },
-  dev1: { src: '/images/dev-1.webp', alt: 'Render of a slender tower with curved balconies' },
-  dev2: { src: '/images/dev-2.webp', alt: 'Render of a terraced building planted with greenery' },
-  dev3: { src: '/images/dev-3.webp', alt: 'Render of two waterfront towers over a boardwalk' },
-  agent1: { src: '/images/agent-1.webp', alt: 'Portrait of Helena Ward' },
-  agent2: { src: '/images/agent-2.webp', alt: 'Portrait of Marco Bellini' },
-  agent3: { src: '/images/agent-3.webp', alt: 'Portrait of Yuna Okafor-Lin' },
-  agent4: { src: '/images/agent-4.webp', alt: 'Portrait of Graham Ashby' },
-  agent5: { src: '/images/agent-5.webp', alt: 'Portrait of Dev Malhotra' },
-  agent6: { src: '/images/agent-6.webp', alt: 'Portrait of Amara Nwosu' },
-  agent7: { src: '/images/agent-7.webp', alt: 'Portrait of Theo Laurent' },
-  agent8: { src: '/images/agent-8.webp', alt: 'Portrait of Ines Castell' },
 } as const
 export type ImageKey = keyof typeof IMAGES
 
@@ -48,14 +71,15 @@ export const NAV = [
   { to: '/search', label: 'Listings' },
   { to: '/developments', label: 'New homes' },
   { to: '/agents', label: 'Agents' },
+  { to: '/office', label: 'Office' },
   { to: '/insights', label: 'Insights' },
 ] as const
 
 export const HERO = {
-  headline: 'Crestmoor',
+  headline: 'Sky Blue',
   paragraphs: [
-    'We help clients find, sell and invest in property across British Columbia’s most sought-after neighbourhoods.',
-    'Our approach pairs local market knowledge with open, unhurried advice and a plan built around you.',
+    'We help clients find, sell and rent apartments, villas, shops and parking spaces across Alexandria.',
+    'From our office in Sidi Gaber we pair local market knowledge with honest, unhurried advice — and a quick reply on WhatsApp.',
   ],
 }
 
@@ -71,47 +95,51 @@ export const MODES: { id: Mode; label: string }[] = [
 ]
 
 export const LOCATIONS = [
-  { id: 'any', label: 'All of BC' },
-  { id: 'vancouver', label: 'Vancouver, BC' },
-  { id: 'west-vancouver', label: 'West Vancouver, BC' },
-  { id: 'north-vancouver', label: 'North Vancouver, BC' },
-  { id: 'whistler', label: 'Whistler, BC' },
-  { id: 'victoria', label: 'Victoria, BC' },
+  { id: 'any', label: 'All of Alexandria' },
+  { id: 'sidi-gaber', label: 'Sidi Gaber, Alexandria' },
+  { id: 'smouha', label: 'Smouha, Alexandria' },
+  { id: 'gleem', label: 'Gleem, Alexandria' },
+  { id: 'roushdy', label: 'Roushdy, Alexandria' },
+  { id: 'san-stefano', label: 'San Stefano, Alexandria' },
+  { id: 'sidi-bishr', label: 'Sidi Bishr, Alexandria' },
+  { id: 'montaza', label: 'Montaza, Alexandria' },
 ] as const
 export type LocationId = (typeof LOCATIONS)[number]['id']
 
-/** Price bands. Buy and commercial prices are in thousands of CAD; rent is CAD per month. */
+/** Price bands in Egyptian pounds. Rent is EGP per month. */
 export type PriceBand = { id: string; label: string; min: number; max: number }
 export const PRICE_BANDS: Record<Mode, PriceBand[]> = {
   buy: [
     { id: 'any', label: 'Any price', min: 0, max: Infinity },
-    { id: 'b1', label: '$450K–$1,500K', min: 450_000, max: 1_500_000 },
-    { id: 'b2', label: '$450K–$3,500K', min: 450_000, max: 3_500_000 },
-    { id: 'b3', label: '$1,500K–$5,000K', min: 1_500_000, max: 5_000_000 },
-    { id: 'b4', label: '$5,000K and up', min: 5_000_000, max: Infinity },
+    { id: 'b1', label: 'Up to EGP 3.5M', min: 0, max: 3_500_000 },
+    { id: 'b2', label: 'EGP 3.5M–6M', min: 3_500_000, max: 6_000_000 },
+    { id: 'b3', label: 'EGP 6M–12M', min: 6_000_000, max: 12_000_000 },
+    { id: 'b4', label: 'EGP 12M and up', min: 12_000_000, max: Infinity },
   ],
   rent: [
     { id: 'any', label: 'Any rent', min: 0, max: Infinity },
-    { id: 'r1', label: 'Up to $4,000/mo', min: 0, max: 4_000 },
-    { id: 'r2', label: '$4,000–$8,000/mo', min: 4_000, max: 8_000 },
-    { id: 'r3', label: '$8,000/mo and up', min: 8_000, max: Infinity },
+    { id: 'r1', label: 'Up to EGP 10K/mo', min: 0, max: 10_000 },
+    { id: 'r2', label: 'EGP 10K–25K/mo', min: 10_000, max: 25_000 },
+    { id: 'r3', label: 'EGP 25K/mo and up', min: 25_000, max: Infinity },
   ],
   commercial: [
     { id: 'any', label: 'Any price', min: 0, max: Infinity },
-    { id: 'c1', label: 'Up to $3,000K', min: 0, max: 3_000_000 },
-    { id: 'c2', label: '$3,000K and up', min: 3_000_000, max: Infinity },
+    { id: 'c1', label: 'Up to EGP 5M', min: 0, max: 5_000_000 },
+    { id: 'c2', label: 'EGP 5M and up', min: 5_000_000, max: Infinity },
   ],
 }
 
 export const PROPERTY_TYPES = [
   { id: 'any', label: 'Any type' },
-  { id: 'house', label: 'Houses' },
-  { id: 'townhouse', label: 'Townhouses' },
-  { id: 'condo', label: 'Condos' },
+  { id: 'apartment', label: 'Apartments' },
   { id: 'penthouse', label: 'Penthouses' },
-  { id: 'waterfront', label: 'Waterfront' },
+  { id: 'duplex', label: 'Duplexes' },
+  { id: 'villa', label: 'Villas' },
+  { id: 'chalet', label: 'Chalets' },
+  { id: 'sea-view', label: 'Sea view' },
   { id: 'office', label: 'Offices' },
-  { id: 'retail', label: 'Retail' },
+  { id: 'retail', label: 'Retail and shops' },
+  { id: 'parking', label: 'Parking spaces' },
 ] as const
 export type PropertyType = Exclude<(typeof PROPERTY_TYPES)[number]['id'], 'any'>
 
@@ -138,15 +166,12 @@ export const SEARCH_BAR = {
 }
 
 // ---------------------------------------------------------------------------
-// Agents
+// Office and agents
 // ---------------------------------------------------------------------------
 
-export type Office = 'downtown' | 'west-van' | 'whistler' | 'victoria'
+export type Office = 'sidi-gaber'
 export const OFFICES: { id: Office; name: string; address: string; hours: string; phone: string; x: number; y: number }[] = [
-  { id: 'downtown', name: 'Vancouver, Downtown', address: '1100 Alberni Street, Floor 4, Vancouver, BC V6E 1A5', hours: 'Mon–Sat 9:00–18:00', phone: '+1 604 555 0148', x: 52, y: 52 },
-  { id: 'west-van', name: 'West Vancouver', address: '1450 Marine Drive, West Vancouver, BC V7T 1B7', hours: 'Mon–Fri 9:00–17:30', phone: '+1 604 555 0172', x: 30, y: 30 },
-  { id: 'whistler', name: 'Whistler', address: '4320 Sundial Crescent, Whistler, BC V8E 1J2', hours: 'Thu–Mon 10:00–17:00', phone: '+1 604 555 0190', x: 0, y: 0 },
-  { id: 'victoria', name: 'Victoria', address: '780 Fort Street, Victoria, BC V8W 1H2', hours: 'Mon–Fri 9:00–17:00', phone: '+1 250 555 0116', x: 0, y: 0 },
+  { id: 'sidi-gaber', name: 'Sidi Gaber, Alexandria', address: 'Building 120, behind the Security Directorate, Ezbet Saad, Sidi Gaber', hours: 'Sat–Thu 10:00–21:00, Fri 10:00–18:00', phone: '+20 10 1689 2598', x: 45, y: 45 },
 ]
 
 export type Agent = {
@@ -157,8 +182,6 @@ export type Agent = {
   specialties: string[]
   languages: string[]
   phone: string
-  email: string
-  image: ImageKey
   years: number
   sold: number
   volume: string
@@ -167,14 +190,14 @@ export type Agent = {
 }
 
 export const AGENTS: Agent[] = [
-  { id: 'helena-ward', name: 'Helena Ward', role: 'Managing broker', office: 'downtown', specialties: ['Penthouses', 'Waterfront'], languages: ['English', 'French'], phone: '+1 604 555 0101', email: 'helena@crestmoor.example', image: 'agent1', years: 21, sold: 412, volume: '$1.9B', bio: 'Helena founded the downtown office and still runs most of its waterfront and penthouse sales. She is known for quiet, off-market introductions and for telling sellers the real number.', quote: 'Price it honestly and the right buyer finds you in a week.' },
-  { id: 'marco-bellini', name: 'Marco Bellini', role: 'Senior agent', office: 'downtown', specialties: ['Condos', 'Investment'], languages: ['English', 'Italian'], phone: '+1 604 555 0102', email: 'marco@crestmoor.example', image: 'agent2', years: 12, sold: 268, volume: '$640M', bio: 'Marco works with first-time buyers and investors across Yaletown, Coal Harbour and Mount Pleasant, and has sold more pre-sale condos than anyone on the team.', quote: 'The best unit in a building is rarely the most expensive one.' },
-  { id: 'yuna-okafor-lin', name: 'Yuna Okafor-Lin', role: 'New developments lead', office: 'downtown', specialties: ['Pre-sale', 'Condos'], languages: ['English', 'Mandarin', 'Korean'], phone: '+1 604 555 0103', email: 'yuna@crestmoor.example', image: 'agent3', years: 9, sold: 530, volume: '$880M', bio: 'Yuna leads launches for our developer partners, from first price list to final handover, and sits with buyers through every deposit schedule.', quote: 'Read the disclosure statement twice. I will read it with you.' },
-  { id: 'graham-ashby', name: 'Graham Ashby', role: 'Partner', office: 'west-van', specialties: ['Estates', 'Waterfront'], languages: ['English'], phone: '+1 604 555 0104', email: 'graham@crestmoor.example', image: 'agent4', years: 32, sold: 380, volume: '$2.4B', bio: 'Graham has sold estates along Marine Drive and the British Properties for three decades. Many of his clients are on their third home with him.', quote: 'A view is the one thing a renovation cannot add.' },
-  { id: 'dev-malhotra', name: 'Dev Malhotra', role: 'Commercial director', office: 'downtown', specialties: ['Offices', 'Retail'], languages: ['English', 'Hindi', 'Punjabi'], phone: '+1 604 555 0105', email: 'dev@crestmoor.example', image: 'agent5', years: 17, sold: 146, volume: '$1.1B', bio: 'Dev runs commercial sales and leasing, from street-front retail in Gastown to whole office floors downtown, and advises owners on repositioning.', quote: 'Every lease is a story about cash flow. Tell it clearly.' },
-  { id: 'amara-nwosu', name: 'Amara Nwosu', role: 'Senior agent', office: 'west-van', specialties: ['Houses', 'Family homes'], languages: ['English', 'Igbo'], phone: '+1 604 555 0106', email: 'amara@crestmoor.example', image: 'agent6', years: 11, sold: 204, volume: '$720M', bio: 'Amara helps families move to the North Shore: school catchments, commutes and the first winter on the hill. She stages every home she lists.', quote: 'Buyers decide in the first ninety seconds. Make them count.' },
-  { id: 'theo-laurent', name: 'Theo Laurent', role: 'Agent', office: 'whistler', specialties: ['Chalets', 'Rentals'], languages: ['English', 'French'], phone: '+1 604 555 0107', email: 'theo@crestmoor.example', image: 'agent7', years: 5, sold: 88, volume: '$210M', bio: 'Theo covers Whistler and the Sea-to-Sky corridor, including chalets with nightly rental zoning and the rules that come with them.', quote: 'Check the zoning before you fall for the hot tub.' },
-  { id: 'ines-castell', name: 'Ines Castell', role: 'Rentals manager', office: 'victoria', specialties: ['Rentals', 'Heritage'], languages: ['English', 'Spanish', 'Catalan'], phone: '+1 250 555 0108', email: 'ines@crestmoor.example', image: 'agent8', years: 14, sold: 156, volume: '$390M', bio: 'Ines runs our Victoria office and the rentals desk, placing executive tenants and managing heritage homes for owners who live abroad.', quote: 'A good tenant is worth a month of vacancy.' },
+  { id: 'mohamed-adel', name: 'Mohamed Adel', role: 'Managing broker', office: 'sidi-gaber', specialties: ['Penthouses', 'Sea view'], languages: ['Arabic', 'English'], phone: '+20 10 1689 2598', years: 15, sold: 320, volume: 'EGP 1.4B', bio: 'Mohamed founded Sky Blue Real Estate in Sidi Gaber and still handles most of its sea-view and penthouse sales. Clients remember him for meeting them at the airport and answering every question late at night.', quote: 'Price it honestly and the right buyer finds you in a week.' },
+  { id: 'gamila-hassan', name: 'Gamila Hassan', role: 'Senior agent', office: 'sidi-gaber', specialties: ['Apartments', 'Sea view'], languages: ['Arabic', 'English', 'French'], phone: '+20 10 1689 2598', years: 12, sold: 264, volume: 'EGP 780M', bio: 'Gamila covers Gleem, Roushdy and San Stefano, and has helped many first-time buyers find their first apartment near the Corniche.', quote: 'The best flat in a building is rarely the most expensive one.' },
+  { id: 'mariam-fahmy', name: 'Mariam Fahmy', role: 'Senior agent', office: 'sidi-gaber', specialties: ['Apartments', 'Duplexes'], languages: ['Arabic', 'English'], phone: '+20 10 1689 2598', years: 9, sold: 198, volume: 'EGP 540M', bio: 'Mariam knows Smouha and Sidi Gaber street by street, from school catchments to the best time of day to visit a roof terrace.', quote: 'Show the home at the right hour and the decision makes itself.' },
+  { id: 'omar-sherif', name: 'Omar Sherif', role: 'New developments lead', office: 'sidi-gaber', specialties: ['New builds', 'Investment'], languages: ['Arabic', 'English'], phone: '+20 10 1689 2598', years: 10, sold: 212, volume: 'EGP 960M', bio: 'Omar leads launches for our developer partners, from the first price list to the final handover, and sits with buyers through every payment schedule.', quote: 'Read the contract twice. I will read it with you.' },
+  { id: 'nour-haddad', name: 'Nour Haddad', role: 'New homes consultant', office: 'sidi-gaber', specialties: ['New builds', 'Apartments'], languages: ['Arabic', 'English'], phone: '+20 10 1689 2598', years: 6, sold: 140, volume: 'EGP 410M', bio: 'Nour looks after released units at our new-build projects and keeps the price lists and floor plans up to date.', quote: 'Ask for the floor plan before you fall for the render.' },
+  { id: 'salma-ragab', name: 'Salma Ragab', role: 'Rentals manager', office: 'sidi-gaber', specialties: ['Rentals', 'Furnished'], languages: ['Arabic', 'English'], phone: '+20 10 1689 2598', years: 8, sold: 156, volume: 'EGP 230M', bio: 'Salma runs the rentals desk: furnished flats, family leases and long stays for visitors who want to settle in Alexandria.', quote: 'A good tenant is worth a year of peace of mind.' },
+  { id: 'karim-mansour', name: 'Karim Mansour', role: 'Commercial agent', office: 'sidi-gaber', specialties: ['Shops', 'Offices'], languages: ['Arabic', 'English'], phone: '+20 10 1689 2598', years: 11, sold: 124, volume: 'EGP 520M', bio: 'Karim handles shops, offices and clinics in Smouha and around Sidi Gaber station, and advises owners who want to lease a unit.', quote: 'Every lease is a story about cash flow. Tell it clearly.' },
+  { id: 'dina-rafik', name: 'Dina Rafik', role: 'Agent', office: 'sidi-gaber', specialties: ['Family homes', 'Villas'], languages: ['Arabic', 'English', 'French'], phone: '+20 10 1689 2598', years: 7, sold: 118, volume: 'EGP 360M', bio: 'Dina helps families find duplexes and villas in Roushdy and Montaza, from the first viewing to the move.', quote: 'Buyers decide in the first ninety seconds. Make them count.' },
 ]
 
 // ---------------------------------------------------------------------------
@@ -191,9 +214,11 @@ export type Listing = {
   location: Exclude<LocationId, 'any'>
   mode: Mode
   type: PropertyType
+  /** EGP; rent listings are EGP per month. */
   price: number
   beds: number
   baths: number
+  /** Interior area in square metres. */
   sqft: number
   lot?: number
   year: number
@@ -212,18 +237,18 @@ export type Listing = {
 }
 
 export const LISTINGS: Listing[] = [
-  { id: 'cedar-ridge-house', title: 'Cedar Ridge House', address: '4821 Woodburn Road', area: 'British Properties', location: 'west-vancouver', mode: 'buy', type: 'house', price: 6_850_000, beds: 5, baths: 6, sqft: 6120, lot: 21_400, year: 2019, image: 'home1', gallery: ['home1', 'intLiving', 'intKitchen', 'intBedroom', 'intBath'], agent: 'graham-ashby', status: 'new', listed: '2026-11-04', x: 24, y: 22, summary: 'Cedar and glass on a half-acre of old firs, ten minutes above Park Royal.', description: ['Set back from a quiet crescent behind a screen of mature firs, Cedar Ridge was designed by a local studio around three cantilevered floors of glass and western red cedar.', 'The main floor opens to a stone terrace and a lawn that drops toward the trees. Upstairs, four bedrooms each have their own bath; the primary suite looks south across the water to the city.'], features: ['Half-acre lot', 'Radiant floors', 'Wine room', 'Three-car garage', 'Heat pump and solar', 'Separate guest suite'] },
-  { id: 'harbour-penthouse', title: 'Harbour Penthouse', address: '1501 W Cordova Street, PH2', area: 'Coal Harbour', location: 'vancouver', mode: 'buy', type: 'penthouse', price: 9_400_000, beds: 3, baths: 4, sqft: 3480, year: 2016, image: 'home2', gallery: ['home2', 'intBedroom', 'intKitchen', 'intBath'], agent: 'helena-ward', status: 'open-house', listed: '2026-10-21', x: 55, y: 44, summary: 'A full-floor penthouse with a wraparound terrace over the harbour and the North Shore.', description: ['The whole thirty-second floor, with private elevator access and 2,100 square feet of terrace on three sides.', 'Floor-to-ceiling glass frames the harbour, Stanley Park and the mountains. A chef’s kitchen, a library and two guest suites sit off a forty-foot great room.'], features: ['Private elevator', '2,100 sq ft terrace', 'Concierge', 'Four parking stalls', 'Air conditioning', 'Pool and spa'], openHouse: 'Sat 16 Nov, 14:00–16:00' },
-  { id: 'laurel-terrace', title: 'Laurel Terrace', address: '1218 Nelson Street', area: 'West End', location: 'vancouver', mode: 'buy', type: 'townhouse', price: 2_480_000, beds: 3, baths: 3, sqft: 2140, year: 1911, image: 'home3', gallery: ['home3', 'intLiving', 'intBedroom'], agent: 'marco-bellini', status: 'reduced', listed: '2026-09-30', x: 49, y: 50, summary: 'A restored Edwardian townhouse on a tree-lined block, steps from English Bay.', description: ['One of a row of five brick townhouses built in 1911 and restored with care: original bay windows, plaster mouldings and fir floors.', 'A new kitchen opens to a south-facing garden. Three bedrooms upstairs; a finished lower level with its own entrance.'], features: ['Heritage-listed', 'South garden', 'Lane parking', 'Restored windows', 'Lower-level suite'] },
-  { id: 'tidewater-villa', title: 'Tidewater Villa', address: '3390 Marine Drive', area: 'Dundarave', location: 'west-vancouver', mode: 'buy', type: 'waterfront', price: 14_900_000, beds: 6, baths: 7, sqft: 8200, lot: 18_900, year: 2021, image: 'home4', gallery: ['home4', 'intLiving', 'intKitchen', 'intBath', 'intBedroom'], agent: 'graham-ashby', status: null, listed: '2026-08-12', x: 16, y: 38, summary: 'Low, long and right on the water, with an infinity pool that runs into the bay.', description: ['A single-level main floor in board-formed concrete and glass, built on a low-bank waterfront lot with its own beach access.', 'The pool, the living spaces and the primary suite all face west across the water to the islands.'], features: ['Low-bank waterfront', 'Infinity pool', 'Home theatre', 'Gym and steam room', 'Four-car garage', 'Smart-home system'] },
-  { id: 'foundry-loft', title: 'Foundry Loft', address: '55 Alexander Street, 402', area: 'Gastown', location: 'vancouver', mode: 'rent', type: 'condo', price: 6_200, beds: 2, baths: 2, sqft: 1480, year: 1908, image: 'home5', gallery: ['home5', 'intKitchen', 'intBedroom'], agent: 'ines-castell', status: 'new', listed: '2026-11-06', x: 60, y: 47, summary: 'A furnished warehouse loft with fourteen-foot ceilings and steel windows.', description: ['A brick-and-timber warehouse converted into eleven lofts. This corner unit has steel windows on two sides and the original beams.', 'Offered furnished on a twelve-month lease. Utilities and one parking stall included.'], features: ['Furnished', '12-month lease', 'Parking included', 'In-suite laundry', 'Pets considered'] },
-  { id: 'alder-row', title: 'Alder Row', address: '2245 Lonsdale Avenue, 6', area: 'Central Lonsdale', location: 'north-vancouver', mode: 'buy', type: 'townhouse', price: 1_690_000, beds: 3, baths: 3, sqft: 1820, year: 2023, image: 'home6', gallery: ['home6', 'intLiving', 'intKitchen'], agent: 'amara-nwosu', status: null, listed: '2026-10-02', x: 58, y: 24, summary: 'An end-unit concrete townhome with a rooftop deck and a private garden.', description: ['One of twelve townhomes in a small concrete-and-timber development a few blocks from Lonsdale Quay.', 'Three bedrooms, a rooftop deck with harbour views and a fenced garden. Two parking stalls with EV charging.'], features: ['Rooftop deck', 'EV charging', 'End unit', 'Two parking stalls', '2-5-10 warranty'] },
-  { id: 'granville-frontage', title: 'Granville Frontage', address: '2790 Granville Street', area: 'South Granville', location: 'vancouver', mode: 'commercial', type: 'retail', price: 4_350_000, beds: 0, baths: 2, sqft: 3900, year: 2012, image: 'home7', gallery: ['home7'], agent: 'dev-malhotra', status: 'new', listed: '2026-11-01', x: 46, y: 64, summary: 'Street-front retail with offices above, leased to two long-term tenants.', description: ['A strata retail unit with 42 feet of frontage on the gallery row and a mezzanine office.', 'Sold with tenants in place; leases run to 2031 with annual increases. Cap rate and rent roll on request.'], features: ['42 ft frontage', 'Tenanted to 2031', 'Mezzanine office', 'Lane loading', 'Signage rights'] },
-  { id: 'skyline-house', title: 'Skyline House', address: '880 Eyremount Drive', area: 'British Properties', location: 'west-vancouver', mode: 'buy', type: 'house', price: 5_200_000, beds: 4, baths: 5, sqft: 4650, lot: 14_800, year: 2008, image: 'home8', gallery: ['home8', 'intLiving', 'intBedroom', 'intBath'], agent: 'amara-nwosu', status: 'under-offer', listed: '2026-09-18', x: 30, y: 18, summary: 'A flat-roofed modernist house that looks straight across at the downtown skyline.', description: ['Built into the slope so that every main room faces the city lights, with a long terrace and a lap pool on the lower level.', 'Recently updated with a new kitchen, roof and mechanical systems.'], features: ['City and water views', 'Lap pool', 'New roof 2025', 'Elevator', 'Double garage'] },
-  { id: 'yaletown-residence', title: 'Yaletown Residence', address: '1199 Marinaside Crescent, 2101', area: 'Yaletown', location: 'vancouver', mode: 'buy', type: 'condo', price: 1_980_000, beds: 2, baths: 2, sqft: 1290, year: 2014, image: 'intLiving', gallery: ['intLiving', 'intKitchen', 'intBedroom', 'intBath'], agent: 'marco-bellini', status: 'open-house', listed: '2026-10-28', x: 57, y: 57, summary: 'A corner two-bedroom on the seawall with False Creek on two sides.', description: ['Twenty-first floor corner home with a wraparound balcony over the marina.', 'Two bedrooms on opposite sides, a den, and one of the larger storage lockers in the building.'], features: ['Seawall location', 'Corner unit', 'Concierge', 'Gym and pool', 'One parking stall'], openHouse: 'Sun 17 Nov, 13:00–15:00' },
-  { id: 'kits-point-suite', title: 'Kits Point Suite', address: '1550 Arbutus Street, 3', area: 'Kitsilano', location: 'vancouver', mode: 'rent', type: 'townhouse', price: 8_900, beds: 3, baths: 3, sqft: 1950, year: 2018, image: 'intBedroom', gallery: ['intBedroom', 'intKitchen', 'intBath'], agent: 'ines-castell', status: null, listed: '2026-10-15', x: 40, y: 56, summary: 'A three-level townhome two blocks from Kits Beach, available unfurnished.', description: ['A contemporary townhome on a quiet street near the beach, the pool and Fourth Avenue.', 'Unfurnished, available from 1 December on a one-year lease.'], features: ['Near Kits Beach', 'Garage', 'Private patio', 'Air conditioning'] },
-  { id: 'sundial-chalet', title: 'Sundial Chalet', address: '4880 Glacier Lane', area: 'Whistler Village', location: 'whistler', mode: 'buy', type: 'house', price: 3_750_000, beds: 4, baths: 4, sqft: 2900, year: 2005, image: 'intKitchen', gallery: ['intKitchen', 'intLiving', 'intBath'], agent: 'theo-laurent', status: 'reduced', listed: '2026-09-05', x: 70, y: 8, summary: 'A ski-in chalet with nightly rental zoning, five minutes from the gondola.', description: ['Timber and stone with a vaulted great room, boot room and a hot tub on the deck.', 'Zoned for nightly rental; rental history available on request.'], features: ['Ski-in', 'Nightly rental zoning', 'Hot tub', 'Boot room', 'Two-car garage'] },
-  { id: 'fort-street-offices', title: 'Fort Street Offices', address: '780 Fort Street, Floor 3', area: 'Downtown Victoria', location: 'victoria', mode: 'commercial', type: 'office', price: 1_850_000, beds: 0, baths: 2, sqft: 5200, year: 1998, image: 'home7', gallery: ['home7', 'intLiving'], agent: 'dev-malhotra', status: null, listed: '2026-08-30', x: 82, y: 80, summary: 'A whole office floor with harbour glimpses, ready for a single tenant.', description: ['A full floor of open-plan office space with two boardrooms, a kitchen and end-of-trip facilities in the building.', 'Vacant and available for owner-occupiers or investors.'], features: ['Full floor', 'Two boardrooms', 'Bike storage', 'Four parking stalls'] },
+  { id: 'smouha-sky-residence', title: 'Sky Residence', address: '12 Ahmed Shawky Street', area: 'Smouha', location: 'smouha', mode: 'buy', type: 'apartment', price: 4_200_000, beds: 3, baths: 2, sqft: 175, year: 2022, image: 'areaSmouhaClub', gallery: ['areaSmouhaClub', 'areaSmouhaTower', 'intLiving', 'intKitchen', 'intBedroom'], agent: 'mariam-fahmy', status: 'new', listed: '2026-12-10', x: 58, y: 52, summary: 'A bright third-floor apartment in a quiet Smouha street, close to the sporting club.', description: ['A well-kept 2022 apartment in a modern building with a lift and one parking space. Three bedrooms, a wide reception and a separate kitchen.', 'Smouha Sporting Club, the tram and the main shopping streets are all within a short walk.'], features: ['Lift', 'One parking space', 'Separate kitchen', 'Roof terrace share', 'Quiet street', 'Natural gas'] },
+  { id: 'sidi-gaber-penthouse', title: 'Sidi Gaber Penthouse', address: '14 May Street, behind the Security Directorate', area: 'Sidi Gaber', location: 'sidi-gaber', mode: 'buy', type: 'penthouse', price: 7_800_000, beds: 3, baths: 3, sqft: 220, year: 2020, image: 'areaSidiGaberBalconies', gallery: ['areaSidiGaberBalconies', 'areaSidiGaberSquare', 'areaSidiGaberCoast', 'intBedroom', 'intKitchen'], agent: 'mohamed-adel', status: 'open-house', listed: '2026-12-04', x: 45, y: 45, summary: 'A top-floor penthouse a minute from our own office, with a terrace over Sidi Gaber.', description: ['The whole upper floor with a private entrance, three bedrooms and a 60 m² terrace on two sides.', 'The terrace looks across the rooftops toward the sea. Two parking spaces and a storage room come with the unit.'], features: ['60 m² terrace', 'Private entrance', 'Two parking spaces', 'Storage room', 'Lift', 'Air conditioning'], openHouse: 'Sat 3 Jan, 14:00–17:00' },
+  { id: 'gleem-corniche-apartment', title: 'Gleem Corniche Apartment', address: '310 El Geish Road', area: 'Gleem', location: 'gleem', mode: 'buy', type: 'sea-view', price: 6_900_000, beds: 3, baths: 2, sqft: 170, year: 2018, image: 'areaGleemBay', gallery: ['areaGleemBay', 'areaCornicheSeafront', 'intLiving', 'intKitchen', 'intBath'], agent: 'gamila-hassan', status: 'new', listed: '2026-12-08', x: 27, y: 42, summary: 'Full sea view on the Corniche, with a wide balcony over the water.', description: ['A sixth-floor apartment with an unobstructed view of the Mediterranean from the reception and the main bedroom.', 'Fully finished, air conditioned and offered with one covered parking space.'], features: ['Full sea view', 'Wide balcony', 'Covered parking', 'Air conditioning', 'Lift', '24-hour security'] },
+  { id: 'roushdy-family-duplex', title: 'Roushdy Family Duplex', address: '7 Ismail El Falaky Street', area: 'Roushdy', location: 'roushdy', mode: 'buy', type: 'duplex', price: 5_600_000, beds: 4, baths: 3, sqft: 230, year: 2015, image: 'areaRoushdyStreet', gallery: ['areaRoushdyStreet', 'areaHeritageBuilding', 'intLiving', 'intKitchen', 'intBedroom'], agent: 'dina-rafik', status: null, listed: '2026-11-20', x: 35, y: 48, summary: 'A four-bedroom duplex on a leafy Roushdy street, close to the French schools.', description: ['Two floors joined by an internal stair: a formal reception and guest room below, four bedrooms above.', 'A private garden entrance opens onto a quiet side street. Suitable for a family that wants space near Roushdy schools.'], features: ['Private entrance', 'Four bedrooms', 'Guest room', 'One parking space', 'Near schools', 'Storage'] },
+  { id: 'san-stefano-sea-view', title: 'San Stefano Sea View', address: '44 El Geish Road', area: 'San Stefano', location: 'san-stefano', mode: 'buy', type: 'sea-view', price: 9_500_000, beds: 3, baths: 3, sqft: 185, year: 2016, image: 'areaSanStefanoPlaza', gallery: ['areaSanStefanoPlaza', 'areaSanStefanoNight', 'areaSanStefanoStreet', 'intLiving', 'intBedroom'], agent: 'mohamed-adel', status: 'reduced', listed: '2026-10-28', x: 20, y: 38, summary: 'A high-floor apartment facing San Stefano bay, next to the mall and the tram.', description: ['Tenth floor with a glass-fronted reception facing the sea, an en-suite main bedroom and a maid’s room.', 'The building has a lift, a doorman and two parking spaces.'], features: ['Sea view', 'En-suite bedroom', 'Maid’s room', 'Two parking spaces', 'Doorman', 'Near San Stefano Mall'] },
+  { id: 'sidi-bishr-furnished-flat', title: 'Sidi Bishr Furnished Flat', address: '19 El Horreya Road', area: 'Sidi Bishr', location: 'sidi-bishr', mode: 'rent', type: 'apartment', price: 18_000, beds: 2, baths: 1, sqft: 120, year: 2019, image: 'areaSidiBishrSkyline', gallery: ['areaSidiBishrSkyline', 'areaSidiBishrCorniche', 'intKitchen', 'intBedroom'], agent: 'salma-ragab', status: 'new', listed: '2026-12-12', x: 58, y: 37, summary: 'A furnished two-bedroom near the Sidi Bishr tram stop, ready to move into.', description: ['Fully furnished second-floor apartment with air conditioning in the reception and both bedrooms.', 'Available on a twelve-month lease. Water and building fees are included; electricity is metered.'], features: ['Fully furnished', '12-month lease', 'Air conditioning', 'Near tram', 'Lift', 'Pets considered'] },
+  { id: 'smouha-corner-shop', title: 'Smouha Corner Shop', address: 'Fawzy Moaz Street', area: 'Smouha', location: 'smouha', mode: 'commercial', type: 'retail', price: 3_800_000, beds: 0, baths: 1, sqft: 65, year: 2011, image: 'areaCornerShop', gallery: ['areaCornerShop', 'areaSmouhaTower'], agent: 'karim-mansour', status: 'new', listed: '2026-12-06', x: 62, y: 55, summary: 'A corner shop with a wide frontage on a busy Smouha street, sold with a tenant in place.', description: ['Ground-floor shop with a glass front on two sides and a small mezzanine store.', 'Leased to a long-term tenant to 2029. Rent roll and contract available on request.'], features: ['Corner frontage', 'Tenanted to 2029', 'Mezzanine store', 'Two display windows', 'Busy street', 'Toilet'] },
+  { id: 'montaza-garden-villa', title: 'Montaza Garden Villa', address: 'El Montaza Street', area: 'Montaza', location: 'montaza', mode: 'buy', type: 'villa', price: 18_500_000, beds: 5, baths: 4, sqft: 420, lot: 650, year: 2009, image: 'areaMontazaPalaceFront', gallery: ['areaMontazaPalaceFront', 'areaMontazaGardens', 'areaMontazaPalace', 'areaMontazaLighthouse', 'intLiving', 'intKitchen'], agent: 'omar-sherif', status: null, listed: '2026-09-30', x: 75, y: 32, summary: 'A detached villa with a 650 m² garden, five minutes from the Montaza palace gardens.', description: ['Two floors plus a roof: a wide reception, five bedrooms, a separate guest apartment and a garage.', 'The walled garden has a shaded seating area and space for three cars.'], features: ['650 m² garden', 'Guest apartment', 'Garage', 'Roof terrace', 'Walled garden', 'Near Montaza'] },
+  { id: 'sidi-gaber-parking', title: 'Sidi Gaber Parking Space', address: '14 May Street, garage level', area: 'Sidi Gaber', location: 'sidi-gaber', mode: 'rent', type: 'parking', price: 3_500, beds: 0, baths: 0, sqft: 14, year: 2019, image: 'areaStationCars', gallery: ['areaStationCars', 'areaStationPlatform'], agent: 'mohamed-adel', status: null, listed: '2026-11-25', x: 43, y: 42, summary: 'A covered parking space in a gated garage a minute from our office, on a monthly lease.', description: ['One marked space in a covered garage on 14 May Street, behind the Security Directorate.', 'Monthly or yearly lease, with a remote for the gate.'], features: ['Covered garage', 'Remote gate', 'Monthly or yearly', 'Marked space', 'Close to Sidi Gaber station'] },
+  { id: 'smouha-admin-office', title: 'Smouha Admin Office', address: 'Victor Emanuel Square', area: 'Smouha', location: 'smouha', mode: 'commercial', type: 'office', price: 2_900_000, beds: 0, baths: 2, sqft: 140, year: 2014, image: 'areaSmouhaTower', gallery: ['areaSmouhaTower', 'areaSmouhaClub'], agent: 'karim-mansour', status: null, listed: '2026-11-02', x: 55, y: 49, summary: 'A whole floor ready for a clinic or admin office, overlooking Smouha square.', description: ['Second-floor office of 140 m² with an open plan, two rooms, a kitchenette and two toilets.', 'Suitable for a clinic, an accounting office or a small company headquarters.'], features: ['Whole floor', 'Two rooms', 'Kitchenette', 'Lift', 'Two parking spaces', 'Main square'] },
+  { id: 'gleem-furnished-flat', title: 'Gleem Furnished Apartment', address: '12 Sidi Gaber Street, Gleem', area: 'Gleem', location: 'gleem', mode: 'rent', type: 'apartment', price: 25_000, beds: 3, baths: 2, sqft: 160, year: 2017, image: 'areaCornicheBuildings', gallery: ['areaCornicheBuildings', 'areaHeritageBuilding', 'intLiving', 'intKitchen', 'intBedroom'], agent: 'salma-ragab', status: 'open-house', listed: '2026-11-15', x: 30, y: 45, summary: 'A three-bedroom furnished apartment two blocks from the Corniche, short or long stays.', description: ['Fourth floor with a sea glimpse from the balcony, furnished in a calm modern style.', 'Available furnished from one month upwards. Housekeeping can be arranged.'], features: ['Furnished', 'Sea glimpse', 'Flexible stay', 'Air conditioning', 'Lift', 'Washer and dryer'], openHouse: 'Fri 2 Jan, 15:00–18:00' },
+  { id: 'sidi-gaber-rooftop', title: 'Sidi Gaber Rooftop Apartment', address: '14 May Street, roof floor', area: 'Sidi Gaber', location: 'sidi-gaber', mode: 'buy', type: 'apartment', price: 3_100_000, beds: 2, baths: 1, sqft: 110, year: 2012, image: 'areaSidiGaberSquare', gallery: ['areaSidiGaberSquare', 'areaSidiGaberBalconies', 'intKitchen', 'intBedroom'], agent: 'mariam-fahmy', status: null, listed: '2026-11-08', x: 42, y: 41, summary: 'A two-bedroom roof-floor apartment with its own terrace, steps from Sidi Gaber station.', description: ['A quiet two-bedroom with a private 30 m² terrace and a wide reception.', 'The building is well maintained, with a lift, a doorman and a shared water tank.'], features: ['Private terrace', 'Lift', 'Doorman', 'Wide reception', 'Near Sidi Gaber station'] },
 ]
 
 export const LISTING_STATUS_LABEL: Record<Exclude<ListingStatus, null>, string> = {
@@ -260,78 +285,78 @@ export type Development = {
 
 export const DEVELOPMENTS: Development[] = [
   {
-    id: 'the-arbour',
-    name: 'The Arbour',
-    area: 'Coal Harbour',
-    location: 'vancouver',
-    developer: 'Northline Developments (fictional)',
-    architect: 'Studio Fenwick (fictional)',
+    id: 'sky-tower-smouha',
+    name: 'Sky Tower Smouha',
+    area: 'Smouha',
+    location: 'smouha',
+    developer: 'Sky Blue Developments',
+    architect: 'Alexandria Design Studio',
     completion: 'Spring 2028',
     stage: 'Pre-sale',
-    image: 'dev1',
-    from: 1_290_000,
-    homes: 142,
-    storeys: 34,
-    summary: 'A slender tower of curved balconies beside the harbour green.',
-    description: ['Thirty-four storeys of one- to three-bedroom homes and four sub-penthouses, wrapped in continuous curved balconies.', 'Residents share a two-level amenity floor with a pool, a sauna and a library lounge.'],
-    amenities: ['25 m pool', 'Sauna and cold plunge', 'Library lounge', 'Concierge', 'Guest suites', 'Bike workshop'],
-    deposit: ['5% on signing', '5% in 90 days', '5% in 180 days', '85% on completion'],
+    image: 'areaSmouhaTower',
+    from: 3_500_000,
+    homes: 96,
+    storeys: 12,
+    summary: 'A slender tower of one- to three-bedroom homes beside Smouha Sporting Club.',
+    description: ['Twelve storeys of one- to three-bedroom apartments and two penthouses, with wide balconies and a shared roof garden.', 'Residents share a ground floor with a gym, a lounge and a 24-hour doorman.'],
+    amenities: ['Roof garden', 'Gym', '24-hour doorman', 'Two lifts', 'Parking garage', 'Kids’ play area'],
+    deposit: ['10% on signing', '10% after 6 months', '10% after 12 months', '70% on handover'],
     units: [
-      { id: 'A-0705', plan: 'A1', beds: 1, baths: 1, sqft: 640, floor: 7, price: 1_290_000, status: 'sold' },
-      { id: 'A-1203', plan: 'B2', beds: 2, baths: 2, sqft: 960, floor: 12, price: 1_840_000, status: 'available' },
-      { id: 'A-1606', plan: 'B3', beds: 2, baths: 2, sqft: 1010, floor: 16, price: 1_990_000, status: 'reserved' },
-      { id: 'A-2101', plan: 'C1', beds: 3, baths: 2, sqft: 1380, floor: 21, price: 2_890_000, status: 'available' },
-      { id: 'A-2802', plan: 'C2', beds: 3, baths: 3, sqft: 1520, floor: 28, price: 3_450_000, status: 'available' },
-      { id: 'A-3301', plan: 'SPH', beds: 3, baths: 3, sqft: 2240, floor: 33, price: 6_200_000, status: 'available' },
+      { id: 'S-0305', plan: 'A1', beds: 1, baths: 1, sqft: 75, floor: 3, price: 3_500_000, status: 'sold' },
+      { id: 'S-0503', plan: 'B2', beds: 2, baths: 2, sqft: 115, floor: 5, price: 4_600_000, status: 'available' },
+      { id: 'S-0706', plan: 'B3', beds: 2, baths: 2, sqft: 125, floor: 7, price: 4_950_000, status: 'reserved' },
+      { id: 'S-0901', plan: 'C1', beds: 3, baths: 2, sqft: 160, floor: 9, price: 6_200_000, status: 'available' },
+      { id: 'S-1102', plan: 'C2', beds: 3, baths: 3, sqft: 175, floor: 11, price: 6_900_000, status: 'available' },
+      { id: 'S-1201', plan: 'PH', beds: 3, baths: 3, sqft: 220, floor: 12, price: 8_800_000, status: 'available' },
     ],
   },
   {
-    id: 'greenline-terraces',
-    name: 'Greenline Terraces',
-    area: 'Central Lonsdale',
-    location: 'north-vancouver',
-    developer: 'Fieldhouse Living (fictional)',
-    architect: 'Okun Hale Architects (fictional)',
+    id: 'gleem-bay-residences',
+    name: 'Gleem Bay Residences',
+    area: 'Gleem',
+    location: 'gleem',
+    developer: 'Sky Blue Developments',
+    architect: 'Lune Partners',
     completion: 'Autumn 2027',
     stage: 'Under construction',
-    image: 'dev2',
-    from: 895_000,
-    homes: 68,
-    storeys: 9,
-    summary: 'Nine storeys of staggered garden terraces a few blocks from the Quay.',
-    description: ['Every home has a planted terrace, irrigated and cared for by the strata, so the building reads as a hillside.', 'Geothermal heating and cooling, with EV charging in every stall.'],
-    amenities: ['Rooftop allotments', 'Geothermal heat', 'Co-work room', 'Dog wash', 'EV charging'],
-    deposit: ['10% on signing', '5% in 120 days', '85% on completion'],
+    image: 'areaBaySunset',
+    from: 4_800_000,
+    homes: 54,
+    storeys: 8,
+    summary: 'Eight storeys of stepped terraces two streets back from the Corniche.',
+    description: ['Every home has a planted terrace facing north toward the sea, so the building reads as a hillside of greenery.', 'Central air conditioning and a full backup generator are included in every unit.'],
+    amenities: ['Planted terraces', 'Central air conditioning', 'Backup generator', 'Co-work room', 'Garage', 'Roof pool'],
+    deposit: ['15% on signing', '10% after 9 months', '75% on handover'],
     units: [
-      { id: 'G-201', plan: 'T1', beds: 1, baths: 1, sqft: 610, floor: 2, price: 895_000, status: 'sold' },
-      { id: 'G-304', plan: 'T2', beds: 2, baths: 2, sqft: 880, floor: 3, price: 1_240_000, status: 'sold' },
-      { id: 'G-506', plan: 'T2', beds: 2, baths: 2, sqft: 905, floor: 5, price: 1_310_000, status: 'available' },
-      { id: 'G-702', plan: 'T3', beds: 3, baths: 2, sqft: 1240, floor: 7, price: 1_780_000, status: 'reserved' },
-      { id: 'G-901', plan: 'PH', beds: 3, baths: 3, sqft: 1690, floor: 9, price: 2_650_000, status: 'available' },
+      { id: 'G-201', plan: 'T1', beds: 1, baths: 1, sqft: 80, floor: 2, price: 4_800_000, status: 'sold' },
+      { id: 'G-304', plan: 'T2', beds: 2, baths: 2, sqft: 110, floor: 3, price: 5_400_000, status: 'sold' },
+      { id: 'G-506', plan: 'T2', beds: 2, baths: 2, sqft: 112, floor: 5, price: 5_600_000, status: 'available' },
+      { id: 'G-702', plan: 'T3', beds: 3, baths: 2, sqft: 150, floor: 7, price: 7_100_000, status: 'reserved' },
+      { id: 'G-801', plan: 'PH', beds: 3, baths: 3, sqft: 190, floor: 8, price: 9_400_000, status: 'available' },
     ],
   },
   {
-    id: 'pier-and-park',
-    name: 'Pier & Park',
-    area: 'False Creek',
-    location: 'vancouver',
-    developer: 'Harbourmark Group (fictional)',
-    architect: 'Lune Partners (fictional)',
+    id: 'montaza-gardens',
+    name: 'Montaza Gardens',
+    area: 'Montaza',
+    location: 'montaza',
+    developer: 'Sky Blue Developments',
+    architect: 'Alexandria Design Studio',
     completion: 'Move in now',
     stage: 'Move-in ready',
-    image: 'dev3',
-    from: 1_150_000,
-    homes: 310,
-    storeys: 28,
-    summary: 'Two towers on the water with a boardwalk, a market hall and a marina.',
-    description: ['Completed this autumn: two towers over a podium of shops, a market hall and a public boardwalk along the creek.', 'A small number of homes remain, ready for immediate occupancy.'],
-    amenities: ['Marina slips', 'Market hall', 'Fitness centre', 'Rooftop garden', 'Concierge'],
-    deposit: ['10% on contract', '90% on completion (immediate)'],
+    image: 'areaMontazaGardens',
+    from: 6_200_000,
+    homes: 40,
+    storeys: 6,
+    summary: 'Low buildings around a private garden, five minutes from the Montaza palace.',
+    description: ['Completed this autumn: six-storey buildings set around a walled garden with a walking path and a seating lawn.', 'A small number of homes remain, ready for immediate handover.'],
+    amenities: ['Private garden', 'Parking garage', '24-hour security', 'Kids’ play area', 'Roof terrace', 'Doorman'],
+    deposit: ['10% on contract', '90% on handover (immediate)'],
     units: [
-      { id: 'P-0811', plan: 'E1', beds: 1, baths: 1, sqft: 590, floor: 8, price: 1_150_000, status: 'available' },
-      { id: 'P-1404', plan: 'E2', beds: 2, baths: 2, sqft: 920, floor: 14, price: 1_720_000, status: 'available' },
-      { id: 'P-1909', plan: 'W2', beds: 2, baths: 2, sqft: 980, floor: 19, price: 1_960_000, status: 'sold' },
-      { id: 'P-2602', plan: 'W3', beds: 3, baths: 3, sqft: 1610, floor: 26, price: 3_980_000, status: 'available' },
+      { id: 'M-101', plan: 'E1', beds: 2, baths: 1, sqft: 105, floor: 1, price: 6_200_000, status: 'available' },
+      { id: 'M-304', plan: 'E2', beds: 2, baths: 2, sqft: 120, floor: 3, price: 6_800_000, status: 'available' },
+      { id: 'M-402', plan: 'E3', beds: 3, baths: 2, sqft: 155, floor: 4, price: 8_100_000, status: 'sold' },
+      { id: 'M-601', plan: 'PH', beds: 3, baths: 3, sqft: 195, floor: 6, price: 10_200_000, status: 'available' },
     ],
   },
 ]
@@ -352,24 +377,24 @@ export type AreaInsight = {
   listings: number
   /** Price index, 12 months, 100 = last December. */
   index: number[]
-  /** Median price per square foot, CAD. */
+  /** Median price per square metre, EGP. */
   psf: number
 }
 
 export const AREA_INSIGHTS: AreaInsight[] = [
-  { id: 'west-end', name: 'West End', location: 'vancouver', median: 1_420_000, change: 3.1, days: 24, listings: 186, psf: 1180, index: [100, 100.4, 101.2, 101.0, 101.9, 102.6, 102.2, 102.8, 103.4, 103.1, 103.0, 103.1] },
-  { id: 'coal-harbour', name: 'Coal Harbour', location: 'vancouver', median: 2_650_000, change: 4.6, days: 31, listings: 94, psf: 1540, index: [100, 100.8, 101.5, 102.4, 102.1, 103.0, 103.6, 104.1, 104.0, 104.4, 104.8, 104.6] },
-  { id: 'kitsilano', name: 'Kitsilano', location: 'vancouver', median: 2_180_000, change: 1.8, days: 19, listings: 142, psf: 1260, index: [100, 99.6, 100.2, 100.8, 101.5, 101.2, 101.9, 102.4, 102.0, 101.8, 101.9, 101.8] },
-  { id: 'british-properties', name: 'British Properties', location: 'west-vancouver', median: 5_900_000, change: -2.4, days: 58, listings: 61, psf: 1020, index: [100, 99.4, 99.0, 98.6, 98.9, 98.2, 97.8, 97.5, 97.9, 97.6, 97.4, 97.6] },
-  { id: 'lonsdale', name: 'Central Lonsdale', location: 'north-vancouver', median: 1_260_000, change: 2.7, days: 22, listings: 118, psf: 940, index: [100, 100.2, 100.9, 101.4, 101.2, 101.8, 102.3, 102.0, 102.6, 102.9, 102.8, 102.7] },
-  { id: 'whistler', name: 'Whistler Village', location: 'whistler', median: 2_340_000, change: -0.9, days: 47, listings: 73, psf: 1110, index: [100, 100.6, 101.4, 100.8, 100.1, 99.6, 99.2, 99.0, 99.4, 99.3, 99.1, 99.1] },
-  { id: 'victoria', name: 'Downtown Victoria', location: 'victoria', median: 890_000, change: 1.2, days: 28, listings: 129, psf: 760, index: [100, 100.1, 100.3, 100.9, 100.6, 100.9, 101.1, 101.4, 101.0, 101.3, 101.2, 101.2] },
+  { id: 'sidi-gaber', name: 'Sidi Gaber', location: 'sidi-gaber', median: 4_100_000, change: 4.2, days: 26, listings: 142, psf: 74_000, index: [100, 100.5, 101.3, 101.1, 102.0, 102.7, 102.4, 103.0, 103.6, 103.3, 103.8, 104.2] },
+  { id: 'smouha', name: 'Smouha', location: 'smouha', median: 4_500_000, change: 5.1, days: 23, listings: 168, psf: 80_000, index: [100, 100.7, 101.4, 102.2, 102.0, 102.9, 103.5, 104.0, 103.9, 104.4, 104.9, 105.1] },
+  { id: 'gleem', name: 'Gleem', location: 'gleem', median: 6_200_000, change: 3.4, days: 31, listings: 96, psf: 108_000, index: [100, 100.4, 101.0, 101.6, 101.4, 102.0, 102.4, 102.2, 102.8, 103.1, 103.3, 103.4] },
+  { id: 'roushdy', name: 'Roushdy', location: 'roushdy', median: 5_300_000, change: 2.1, days: 28, listings: 84, psf: 95_000, index: [100, 99.8, 100.3, 100.9, 101.2, 101.0, 101.5, 101.9, 101.6, 101.8, 102.0, 102.1] },
+  { id: 'san-stefano', name: 'San Stefano', location: 'san-stefano', median: 7_600_000, change: 6.0, days: 35, listings: 58, psf: 128_000, index: [100, 100.9, 101.8, 102.6, 102.9, 103.8, 104.4, 104.9, 105.2, 105.5, 105.8, 106.0] },
+  { id: 'sidi-bishr', name: 'Sidi Bishr', location: 'sidi-bishr', median: 3_400_000, change: -1.2, days: 40, listings: 121, psf: 64_000, index: [100, 100.2, 99.8, 99.5, 99.7, 99.3, 99.0, 98.8, 99.1, 98.9, 98.7, 98.8] },
+  { id: 'montaza', name: 'Montaza', location: 'montaza', median: 5_900_000, change: 3.8, days: 44, listings: 67, psf: 92_000, index: [100, 100.5, 101.1, 101.0, 101.7, 102.2, 102.0, 102.5, 102.9, 102.7, 103.2, 103.8] },
 ]
 
 export const REPORTS = [
-  { id: 'q3-2026', title: 'Third quarter, 2026', date: 'October 2026', summary: 'Prices held across the city core while the North Shore estate market softened for a third quarter. Days on market rose most above $5M.', points: ['Condo sales up 9% on last quarter', 'Detached estates: longest days on market since 2019', 'Pre-sale absorption steady at 62% within launch month'] },
-  { id: 'rentals-2026', title: 'Rental market, autumn 2026', date: 'September 2026', summary: 'Vacancy for furnished executive rentals edged up as new supply in False Creek and Lonsdale completed. Unfurnished family homes remain tight.', points: ['Furnished vacancy 3.8%, up from 2.9%', 'Three-bedroom rents flat year on year', 'Average lease length 14 months'] },
-  { id: 'commercial-h1', title: 'Commercial, first half 2026', date: 'July 2026', summary: 'Street-front retail in established high streets leased quickly; suburban office floors were slower, with incentives returning.', points: ['Retail vacancy 4.1% on primary streets', 'Office incentives averaging four months', 'Strata retail investors returned in volume'] },
+  { id: 'q4-2026', title: 'Fourth quarter, 2026', date: 'January 2027', summary: 'Sea-view homes in Gleem and San Stefano led price growth while inland streets held steady. Demand for furnished rentals stayed strong into the winter.', points: ['Sea-view apartments up 6% on last year', 'Smouha and Sidi Gaber: strongest number of viewings', 'Furnished rentals let within three weeks on average'] },
+  { id: 'rentals-2026', title: 'Rental market, autumn 2026', date: 'October 2026', summary: 'Furnished two- and three-bedroom flats near the Corniche and the tram lines let quickly, while unfurnished family homes stayed tight.', points: ['Furnished flats let in 19 days on average', 'Family leases mostly 12 months', 'Parking spaces near Sidi Gaber station in high demand'] },
+  { id: 'shops-h2', title: 'Shops and offices, second half 2026', date: 'July 2026', summary: 'Ground-floor shops on busy Smouha and Sidi Gaber streets leased quickly; small offices moved slower, with owners offering fit-out help.', points: ['Corner shops on main streets let within 45 days', 'Clinic-ready units in Smouha in demand', 'Office rents flat year on year'] },
 ]
 
 // ---------------------------------------------------------------------------
@@ -386,10 +411,10 @@ export const VALUATION = {
     { id: 'new', label: 'New build' },
   ],
   extras: [
-    { id: 'view', label: 'Water or mountain view' },
-    { id: 'parking', label: 'Two or more parking spaces' },
-    { id: 'outdoor', label: 'Garden, terrace or roof deck' },
-    { id: 'suite', label: 'Rentable suite' },
+    { id: 'view', label: 'Sea view' },
+    { id: 'parking', label: 'Parking space' },
+    { id: 'outdoor', label: 'Terrace or roof' },
+    { id: 'suite', label: 'Separate apartment or maid’s room' },
   ],
   disclaimer: 'An automated estimate for illustration, based on sample figures in this template. It is not an appraisal.',
 }
@@ -400,25 +425,25 @@ export const VALUATION = {
 
 export const HOME = {
   aboutWord: 'About',
-  aboutLead: 'An independent brokerage of thirty agents across four offices, selling and letting homes from the harbour to the mountains since 2004.',
-  aboutBody: 'We are small enough that a partner reads every offer and large enough to market a home to buyers in thirty countries. Most of our business comes from people we have helped before.',
+  aboutLead: 'Sky Blue Real Estate is an independent property company in Sidi Gaber, Alexandria, rated 5.0 on Google by 47 clients.',
+  aboutBody: 'We buy, sell and rent apartments, villas, shops, offices and parking spaces across Alexandria. Most of our business comes from people who know our team, met us at the office on 14 May Street, or sent us a message on WhatsApp.',
   stats: [
-    { value: '$9.8B', label: 'Sold since 2004' },
-    { value: '30', label: 'Agents in four offices' },
-    { value: '24', label: 'Median days to sell' },
-    { value: '98.6%', label: 'Of asking, on average' },
+    { value: '5.0★', label: 'Google rating' },
+    { value: '47', label: 'Google reviews' },
+    { value: 'Sat–Thu', label: 'Open 10 AM–9 PM' },
+    { value: 'Sidi Gaber', label: 'Alexandria office' },
   ],
   featuredWord: 'Listings',
   featuredLead: 'A few homes our agents are showing this week.',
   servicesWord: 'Services',
   services: [
-    { title: 'Buying', body: 'Search, shortlist, negotiate and close, with one agent from first viewing to keys.', to: '/search' },
-    { title: 'Selling', body: 'Pricing, staging, photography and a launch to our private buyer list before the open market.', to: '/valuation' },
-    { title: 'Renting', body: 'Executive and family rentals, tenant placement and full management for owners abroad.', to: '/search?mode=rent' },
-    { title: 'Commercial', body: 'Retail, office and mixed-use sales and leasing, with investment analysis.', to: '/search?mode=commercial' },
+    { title: 'Buying', body: 'Search, shortlist, negotiate and close, with one agent from the first viewing to the keys.', to: '/search' },
+    { title: 'Selling', body: 'Pricing, photos, viewings and a launch to our buyer list, with the paperwork handled for you.', to: '/valuation' },
+    { title: 'Renting', body: 'Furnished and family rentals across Alexandria, tenant placement and management for owners.', to: '/search?mode=rent' },
+    { title: 'Parking', body: 'Covered parking spaces near Sidi Gaber station and Smouha, on monthly or yearly leases.', to: '/search?type=parking' },
   ],
   developmentsWord: 'New homes',
-  developmentsLead: 'Pre-sales and move-in-ready homes from developers we represent.',
+  developmentsLead: 'Pre-sales and move-in-ready homes from developers we represent in Alexandria.',
   teamWord: 'Team',
   teamLead: 'Agents who live in the neighbourhoods they sell.',
   insightsWord: 'Market',
@@ -429,37 +454,37 @@ export const HOME = {
 
 export const ABOUT = {
   title: 'About',
-  lead: 'Crestmoor is an independent brokerage. We sell, let and advise on property across British Columbia, from Coal Harbour penthouses to chalets in Whistler.',
+  lead: 'Sky Blue Real Estate is an independent property company in Sidi Gaber, Alexandria. We sell, rent and advise on apartments, villas, shops, offices and parking spaces across the city.',
   sections: [
-    { title: 'How we work', body: 'One agent leads every client, supported by a partner who reads every offer. We price from evidence, publish our fees, and never list a home we do not believe we can sell.' },
-    { title: 'Who we work for', body: 'Families moving up or down, owners abroad who need their home looked after, investors building a portfolio, and developers launching new buildings.' },
-    { title: 'Where we are', body: 'Four offices: downtown Vancouver, West Vancouver, Whistler and Victoria. Our agents speak eleven languages between them.' },
+    { title: 'Where we are', body: 'Building 120, behind the Security Directorate, Ezbet Saad, Sidi Gaber, Alexandria. Open Saturday to Thursday 10 AM–9 PM and Friday 10 AM–6 PM. Call or message us on WhatsApp on 010 1689 2598.' },
+    { title: 'How we work', body: 'One agent leads every client from first call to handover. We price from real sales in the area, show you the costs up front, and never list a home we do not believe we can sell.' },
+    { title: 'What clients say', body: 'Rated 5.0 out of 5 from 47 Google reviews. Clients tell us about fast replies, honest advice and help from the first viewing through to moving day.' },
   ],
   values: [
     { title: 'Honest numbers', body: 'Every valuation comes with the sales it is based on.' },
-    { title: 'Published fees', body: 'Our commission is on our website and in our first meeting.' },
+    { title: 'Clear process', body: 'Viewings, offers and paperwork explained before you commit.' },
     { title: 'One point of contact', body: 'You will always know who to call, and they will pick up.' },
   ],
   contactTitle: 'Contact us',
-  contactLead: 'Tell us what you are looking for and the right agent will reply within one working day.',
+  contactLead: 'Tell us what you are looking for and the right agent will reply on WhatsApp during opening hours.',
 }
 
 export const SAVED = {
   title: 'Saved',
   lead: 'Homes and searches you have saved on this device.',
   homesEmpty: 'No saved homes yet. Tap the heart on any listing to keep it here.',
-  searchesEmpty: 'No saved searches yet. Run a search and choose “Save search” to be told about new matches.',
+  searchesEmpty: 'No saved searches yet. Run a search and choose “Save search” to keep it here.',
   enquiriesTitle: 'Your enquiries',
   enquiriesEmpty: 'Viewing requests and messages you send appear here.',
 }
 
 export const FOOTER = {
-  blurb: 'Independent property advisers for buyers, sellers, landlords and developers across British Columbia.',
+  blurb: 'Independent real estate company in Sidi Gaber, Alexandria. Apartments and units for sale and rent, shops, offices and parking spaces.',
   columns: [
     { title: 'Property', links: [{ to: '/search', label: 'Homes for sale' }, { to: '/search?mode=rent', label: 'Rentals' }, { to: '/search?mode=commercial', label: 'Commercial' }, { to: '/developments', label: 'New homes' }] },
     { title: 'Advice', links: [{ to: '/valuation', label: 'Valuation' }, { to: '/insights', label: 'Market insights' }, { to: '/agents', label: 'Find an agent' }, { to: '/saved', label: 'Saved' }] },
-    { title: 'Company', links: [{ to: '/about', label: 'About' }, { to: '/about#contact', label: 'Contact' }, { to: '/styleguide', label: 'Style guide' }] },
+    { title: 'Company', links: [{ to: '/about', label: 'About' }, { to: '/office', label: 'Office photos' }, { to: '/about#contact', label: 'Contact' }, { to: '/styleguide', label: 'Style guide' }] },
   ],
-  newsletter: { title: 'Market notes', body: 'One email a month: prices, new listings and launches.', placeholder: 'Email address', button: 'Subscribe', success: 'Thanks. The next issue arrives early next month.' },
-  legal: '© 2026 Crestmoor Estates. A fictional brokerage for this template.',
+  newsletter: { title: 'Chat on WhatsApp', body: 'Questions about a home, a viewing or a price? Send us a message and we will reply during opening hours.', button: 'Message us on WhatsApp' },
+  legal: '© 2026 Sky Blue Real Estate. All rights reserved.',
 }

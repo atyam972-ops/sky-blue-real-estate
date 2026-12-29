@@ -1,4 +1,5 @@
 import { LISTINGS, LOCATIONS, MODES, PRICE_BANDS, PROPERTY_TYPES, ROOMS, SORTS, type Listing, type Mode } from '../content'
+import { tr, type Lang } from '../i18n'
 
 // A search is a handful of ids. It lives in the URL (so a reload or a shared
 // link keeps it) and can be saved to localStorage as a saved search.
@@ -52,7 +53,7 @@ export function runSearch(s: Search, listings: Listing[] = LISTINGS) {
       (s.location === 'any' || l.location === s.location) &&
       l.price >= band.min &&
       l.price <= band.max &&
-      (s.type === 'any' || l.type === s.type || (s.type === 'waterfront' && l.features.some((f) => /waterfront/i.test(f)))) &&
+      (s.type === 'any' || l.type === s.type || (s.type === 'sea-view' && l.features.some((f) => /sea view/i.test(f)))) &&
       (s.rooms === 'any' || l.mode === 'commercial' || (l.beds >= rooms.min && l.beds <= rooms.max)) &&
       (!q || `${l.title} ${l.area} ${l.address}`.toLowerCase().includes(q)),
   )
@@ -65,14 +66,18 @@ export function runSearch(s: Search, listings: Listing[] = LISTINGS) {
   return out.sort(sorters[s.sort] ?? sorters.new)
 }
 
-/** "Buy · Townhouses in Vancouver, 3–5 rooms" style summary, without dot separators. */
-export function describeSearch(s: Search) {
-  const mode = MODES.find((m) => m.id === s.mode)!.label
-  const type = s.type === 'any' ? 'Homes' : PROPERTY_TYPES.find((t) => t.id === s.type)!.label
-  const loc = s.location === 'any' ? 'all of BC' : LOCATIONS.find((l) => l.id === s.location)!.label
-  const parts = [`${mode}: ${type} in ${loc}`]
-  if (s.price !== 'any') parts.push(PRICE_BANDS[s.mode].find((b) => b.id === s.price)!.label)
-  if (s.rooms !== 'any') parts.push(`${ROOMS.find((r) => r.id === s.rooms)!.label} rooms`)
+/** "Buy: Apartments in Smouha, 3–5 rooms" style summary, without dot separators. */
+export function describeSearch(s: Search, lang: Lang = 'en') {
+  const ar = lang === 'ar'
+  const mode = tr(lang, MODES.find((m) => m.id === s.mode)!.label)
+  const type = s.type === 'any' ? tr(lang, 'Homes') : tr(lang, PROPERTY_TYPES.find((t) => t.id === s.type)!.label)
+  const loc = s.location === 'any' ? tr(lang, 'all of Alexandria') : tr(lang, LOCATIONS.find((l) => l.id === s.location)!.label)
+  const parts = [ar ? `${mode}: ${type} في ${loc}` : `${mode}: ${type} in ${loc}`]
+  if (s.price !== 'any') parts.push(tr(lang, PRICE_BANDS[s.mode].find((b) => b.id === s.price)!.label))
+  if (s.rooms !== 'any') {
+    const r = ROOMS.find((r) => r.id === s.rooms)!.label
+    parts.push(ar ? `${r} غرف` : `${r} rooms`)
+  }
   if (s.q) parts.push(`“${s.q}”`)
-  return parts.join(', ')
+  return parts.join(ar ? '، ' : ', ')
 }

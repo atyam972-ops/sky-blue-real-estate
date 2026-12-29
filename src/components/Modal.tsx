@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 
+import { useLang } from '../i18n'
 import { cx } from '../lib/cx'
 import { IconButton } from './Button'
 
@@ -79,6 +80,7 @@ export function Modal({
 function ModalPanel({ onClose, title, description, children, className }: Omit<Parameters<typeof Modal>[0], 'open'>) {
   const ref = useRef<HTMLDivElement>(null)
   const id = useId()
+  const { t } = useLang()
   useFocusTrap(true, ref, onClose)
   return (
     <div className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:p-6">
@@ -107,7 +109,7 @@ function ModalPanel({ onClose, title, description, children, className }: Omit<P
               </p>
             )}
           </div>
-          <IconButton aria-label="Close" size="sm" onClick={onClose} className="-mt-1 -mr-2">
+          <IconButton aria-label={t('Close')} size="sm" onClick={onClose} className="-mt-1 -mr-2">
             <X className="size-5" />
           </IconButton>
         </div>

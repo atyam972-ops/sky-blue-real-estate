@@ -9,28 +9,31 @@ import { Modal } from '../components/Modal'
 import { PageHero } from '../components/PageHero'
 import { useToast } from '../components/Toast'
 import { LISTINGS, SAVED } from '../content'
+import { L, useLang } from '../i18n'
 import { formatDate, plural } from '../lib/format'
 import { describeSearch, runSearch, searchHref } from '../lib/search'
 import { useStore, type SavedSearch } from '../lib/store'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function Saved() {
+  const { t, lang } = useLang()
   useDocumentTitle('Saved')
   const { homes, searches, enquiries, updateSearch, removeSearch, clearAll } = useStore()
   const toast = useToast()
   const [confirm, setConfirm] = useState<SavedSearch | 'all' | null>(null)
   const saved = homes.map((id) => LISTINGS.find((l) => l.id === id)).filter((l) => !!l)
   const empty = !saved.length && !searches.length && !enquiries.length
+  const ar = lang === 'ar'
 
   return (
     <>
       <PageHero
-        title={SAVED.title}
-        lead={SAVED.lead}
+        title={t(SAVED.title)}
+        lead={t(SAVED.lead)}
         aside={
           !empty && (
             <Button variant="outline" size="sm" onClick={() => setConfirm('all')}>
-              Clear everything
+              {t('Clear everything')}
             </Button>
           )
         }
@@ -39,7 +42,7 @@ export function Saved() {
         <Container className="space-y-16">
           <section aria-labelledby="saved-homes">
             <h2 id="saved-homes" className="mb-6 text-2xl font-medium tracking-[-0.03em]">
-              Homes <span className="text-muted tabular">({saved.length})</span>
+              {L(lang, 'Homes', 'العقارات')} <span className="text-muted tabular">({saved.length})</span>
             </h2>
             {saved.length ? (
               <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -48,13 +51,13 @@ export function Saved() {
                 ))}
               </div>
             ) : (
-              <EmptyState icon={<Heart className="size-8" aria-hidden />} title="No saved homes" body={SAVED.homesEmpty} action={<ButtonLink to="/search">Browse listings</ButtonLink>} />
+              <EmptyState icon={<Heart className="size-8" aria-hidden />} title={t('No saved homes')} body={t(SAVED.homesEmpty)} action={<ButtonLink to="/search">{t('Browse listings')}</ButtonLink>} />
             )}
           </section>
 
           <section aria-labelledby="saved-searches">
             <h2 id="saved-searches" className="mb-6 text-2xl font-medium tracking-[-0.03em]">
-              Searches <span className="text-muted tabular">({searches.length})</span>
+              {L(lang, 'Searches', 'عمليات البحث')} <span className="text-muted tabular">({searches.length})</span>
             </h2>
             {searches.length ? (
               <ul className="border-t border-ink">
@@ -67,7 +70,7 @@ export function Saved() {
                           {s.name}
                         </Link>
                         <p className="text-sm text-muted">
-                          {describeSearch(s.search)}. {plural(n, 'match', 'matches')} now. Saved {formatDate(s.createdAt)}.
+                          {describeSearch(s.search, lang)}. {ar ? `${plural(n, 'match', 'matches', lang)} الآن. حُفظت في ${formatDate(s.createdAt, lang)}.` : `${plural(n, 'match', 'matches', lang)} now. Saved ${formatDate(s.createdAt, lang)}.`}
                         </p>
                       </div>
                       <Button
@@ -76,16 +79,16 @@ export function Saved() {
                         aria-pressed={s.alert}
                         onClick={() => {
                           updateSearch(s.id, { alert: !s.alert })
-                          toast(s.alert ? 'Alerts off for this search' : s.email ? `Alerts on, to ${s.email}` : 'Alerts on')
+                          toast(s.alert ? t('Alerts off for this search') : t('Alerts on. Message us on WhatsApp for new matches.'))
                         }}
                       >
                         {s.alert ? <Bell className="size-4" aria-hidden /> : <BellOff className="size-4" aria-hidden />}
-                        {s.alert ? 'Alerts on' : 'Alerts off'}
+                        {t(s.alert ? 'Alerts on' : 'Alerts off')}
                       </Button>
                       <ButtonLink to={searchHref(s.search)} variant="outline" size="sm">
-                        <Search className="size-4" aria-hidden /> Run
+                        <Search className="size-4" aria-hidden /> {t('Run')}
                       </ButtonLink>
-                      <IconButton aria-label={`Delete ${s.name}`} size="sm" onClick={() => setConfirm(s)}>
+                      <IconButton aria-label={L(lang, `Delete ${s.name}`, `حذف ${s.name}`)} size="sm" onClick={() => setConfirm(s)}>
                         <Trash2 className="size-4" />
                       </IconButton>
                     </li>
@@ -93,13 +96,13 @@ export function Saved() {
                 })}
               </ul>
             ) : (
-              <EmptyState icon={<Search className="size-8" aria-hidden />} title="No saved searches" body={SAVED.searchesEmpty} action={<ButtonLink to="/search">Start a search</ButtonLink>} />
+              <EmptyState icon={<Search className="size-8" aria-hidden />} title={t('No saved searches')} body={t(SAVED.searchesEmpty)} action={<ButtonLink to="/search">{t('Start a search')}</ButtonLink>} />
             )}
           </section>
 
           <section aria-labelledby="saved-enquiries">
             <h2 id="saved-enquiries" className="mb-6 text-2xl font-medium tracking-[-0.03em]">
-              {SAVED.enquiriesTitle}
+              {t(SAVED.enquiriesTitle)}
             </h2>
             {enquiries.length ? (
               <ul className="border-t border-ink">
@@ -107,18 +110,18 @@ export function Saved() {
                   <li key={e.reference} className="grid gap-1 border-b border-line-strong py-4 sm:grid-cols-[10rem_1fr_auto] sm:gap-6">
                     <span className="text-sm font-medium tabular">{e.reference}</span>
                     <span>
-                      {e.subject}
+                      {t(e.subject)}
                       <span className="block text-sm text-muted">
-                        To {e.to}
-                        {e.when ? `, viewing ${e.when}` : ''}
+                        {L(lang, 'To', 'إلى')} {t(e.to)}
+                        {e.when ? L(lang, `, viewing ${e.when}`, `، معاينة ${e.when}`) : ''}
                       </span>
                     </span>
-                    <span className="text-sm text-muted">{formatDate(e.createdAt)}</span>
+                    <span className="text-sm text-muted">{formatDate(e.createdAt, lang)}</span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-muted">{SAVED.enquiriesEmpty}</p>
+              <p className="text-muted">{t(SAVED.enquiriesEmpty)}</p>
             )}
           </section>
         </Container>
@@ -127,26 +130,32 @@ export function Saved() {
       <Modal
         open={!!confirm}
         onClose={() => setConfirm(null)}
-        title={confirm === 'all' ? 'Clear everything saved?' : 'Delete this search?'}
-        description={confirm === 'all' ? 'Saved homes, searches and your enquiry list will be removed from this device.' : confirm ? `“${confirm.name}” and its alerts will be removed.` : undefined}
+        title={t(confirm === 'all' ? 'Clear everything saved?' : 'Delete this search?')}
+        description={
+          confirm === 'all'
+            ? t('Saved homes, searches and your enquiry list will be removed from this device.')
+            : confirm
+              ? L(lang, `“${confirm.name}” and its alerts will be removed.`, `ستُحذف «${confirm.name}» وتنبيهاتها.`)
+              : undefined
+        }
       >
         <div className="flex justify-end gap-3">
           <Button variant="ghost" onClick={() => setConfirm(null)} data-autofocus>
-            Keep
+            {t('Keep')}
           </Button>
           <Button
             onClick={() => {
               if (confirm === 'all') {
                 clearAll()
-                toast('Cleared')
+                toast(t('Cleared'))
               } else if (confirm) {
                 removeSearch(confirm.id)
-                toast('Search deleted')
+                toast(t('Search deleted'))
               }
               setConfirm(null)
             }}
           >
-            {confirm === 'all' ? 'Clear everything' : 'Delete search'}
+            {t(confirm === 'all' ? 'Clear everything' : 'Delete search')}
           </Button>
         </div>
       </Modal>

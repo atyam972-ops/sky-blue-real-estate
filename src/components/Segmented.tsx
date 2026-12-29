@@ -1,5 +1,6 @@
 import { useRef, type KeyboardEvent } from 'react'
 
+import { useLang } from '../i18n'
 import { cx } from '../lib/cx'
 
 /** A radio group drawn as joined tabs: Buy | Rent | Commercial. Arrow keys move. */
@@ -21,6 +22,7 @@ export function Segmented<T extends string>({
   className?: string
 }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([])
+  const { t } = useLang()
   const onKey = (e: KeyboardEvent, i: number) => {
     const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
     if (!d) return
@@ -32,7 +34,7 @@ export function Segmented<T extends string>({
   return (
     <div
       role="radiogroup"
-      aria-label={label}
+      aria-label={t(label)}
       className={cx('inline-flex', tone === 'night' ? 'on-dark bg-night' : 'border border-ink', className)}
     >
       {options.map((o, i) => {
@@ -61,7 +63,7 @@ export function Segmented<T extends string>({
                   : 'text-ink hover:bg-ink/8',
             )}
           >
-            {o.label}
+            {t(o.label)}
           </button>
         )
       })}

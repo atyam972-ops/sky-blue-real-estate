@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 
 import { Footer } from './components/Footer'
 import { ToastProvider } from './components/Toast'
+import { LangProvider, useLang } from './i18n'
 import { StoreProvider } from './lib/store'
 import { About } from './pages/About'
 import { AgentProfile, Agents } from './pages/Agents'
@@ -11,6 +12,7 @@ import { DevelopmentDetail, Developments } from './pages/Developments'
 import { Home } from './pages/Home'
 import { Insights } from './pages/Insights'
 import { NotFound } from './pages/NotFound'
+import { Office } from './pages/Office'
 import { Property } from './pages/Property'
 import { Saved } from './pages/Saved'
 import { Search } from './pages/Search'
@@ -27,46 +29,56 @@ function ScrollToTop() {
   return null
 }
 
+function Shell() {
+  const { t } = useLang()
+  return (
+    <BrowserRouter>
+      <StoreProvider>
+        <ToastProvider>
+          <ScrollToTop />
+          <a href="#main" className="sr-only z-[100] bg-ink px-4 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+            {t('Skip to content')}
+          </a>
+          <div className="flex min-h-svh flex-col">
+            <main id="main" className="flex-1">
+              <Routes>
+                <Route index element={<Home />} />
+                <Route path="search" element={<Search />} />
+                <Route path="property/:id" element={<Property />} />
+                <Route path="developments" element={<Developments />} />
+                <Route path="developments/:id" element={<DevelopmentDetail />} />
+                <Route path="agents" element={<Agents />} />
+                <Route path="agents/:id" element={<AgentProfile />} />
+                <Route path="valuation" element={<Valuation />} />
+                <Route path="insights" element={<Insights />} />
+                <Route path="saved" element={<Saved />} />
+                <Route path="about" element={<About />} />
+                <Route path="office" element={<Office />} />
+                <Route
+                  path="styleguide"
+                  element={
+                    <Suspense fallback={<div className="skeleton m-10 h-[60svh]" aria-label="Loading style guide" />}>
+                      <Styleguide />
+                    </Suspense>
+                  }
+                />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </main>
+            <Footer />
+          </div>
+        </ToastProvider>
+      </StoreProvider>
+    </BrowserRouter>
+  )
+}
+
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <StoreProvider>
-          <ToastProvider>
-            <ScrollToTop />
-            <a href="#main" className="sr-only z-[100] bg-ink px-4 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
-              Skip to content
-            </a>
-            <div className="flex min-h-svh flex-col">
-              <main id="main" className="flex-1">
-                <Routes>
-                  <Route index element={<Home />} />
-                  <Route path="search" element={<Search />} />
-                  <Route path="property/:id" element={<Property />} />
-                  <Route path="developments" element={<Developments />} />
-                  <Route path="developments/:id" element={<DevelopmentDetail />} />
-                  <Route path="agents" element={<Agents />} />
-                  <Route path="agents/:id" element={<AgentProfile />} />
-                  <Route path="valuation" element={<Valuation />} />
-                  <Route path="insights" element={<Insights />} />
-                  <Route path="saved" element={<Saved />} />
-                  <Route path="about" element={<About />} />
-                  <Route
-                    path="styleguide"
-                    element={
-                      <Suspense fallback={<div className="skeleton m-10 h-[60svh]" aria-label="Loading style guide" />}>
-                        <Styleguide />
-                      </Suspense>
-                    }
-                  />
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
-              </main>
-              <Footer />
-            </div>
-          </ToastProvider>
-        </StoreProvider>
-      </BrowserRouter>
+      <LangProvider>
+        <Shell />
+      </LangProvider>
     </MotionConfig>
   )
 }

@@ -2,11 +2,14 @@ import { CheckCircle2, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from 'react'
 
+import { useLang } from '../i18n'
+
 type Toast = { id: number; message: string }
 const ToastContext = createContext<(message: string) => void>(() => {})
 
 /** One quiet toast at a time, bottom left, announced politely. */
 export function ToastProvider({ children }: { children: ReactNode }) {
+  const { t } = useLang()
   const [toast, setToast] = useState<Toast | null>(null)
   const timer = useRef<number | undefined>(undefined)
   const show = useCallback((message: string) => {
@@ -29,7 +32,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             >
               <CheckCircle2 className="size-4 shrink-0 text-signal" aria-hidden />
               <span className="text-[0.9375rem]">{toast.message}</span>
-              <button type="button" aria-label="Dismiss" onClick={() => setToast(null)} className="ml-1 inline-flex size-10 items-center justify-center hover:bg-white/10">
+              <button type="button" aria-label={t('Dismiss')} onClick={() => setToast(null)} className="ms-1 inline-flex size-10 items-center justify-center hover:bg-white/10">
                 <X className="size-4" />
               </button>
             </motion.div>

@@ -1,32 +1,36 @@
 import type { Listing } from '../content'
+import { tr, type Lang } from '../i18n'
 
-const cad = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 })
-const num = new Intl.NumberFormat('en-CA')
+const num = new Intl.NumberFormat('en-EG', { maximumFractionDigits: 0 })
 
-export const money = (n: number) => cad.format(n)
+/** Egyptian pounds: "EGP 4,500,000" in English, "4,500,000 ج.م" in Arabic. */
+export const money = (n: number, lang: Lang = 'en') => (lang === 'ar' ? `${num.format(n)} ج.م` : `EGP ${num.format(n)}`)
 export const count = (n: number) => num.format(n)
 
-/** $1.29M, $895K */
-export function shortMoney(n: number) {
-  if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(2).replace(/\.?0+$/, '')}M`
-  if (n >= 1000) return `$${(n / 1000).toFixed(n < 10_000 ? 1 : 0).replace(/\.0$/, '')}K`
-  return `$${n}`
+/** EGP 1.29M, EGP 895K / 1.29 مليون ج.م */
+export function shortMoney(n: number, lang: Lang = 'en') {
+  if (n >= 1_000_000) return lang === 'ar' ? `${(n / 1_000_000).toFixed(2).replace(/\.?0+$/, '')} مليون ج.م` : `EGP ${(n / 1_000_000).toFixed(2).replace(/\.?0+$/, '')}M`
+  if (n >= 1000) {
+    const k = (n / 1000).toFixed(n < 10_000 ? 1 : 0).replace(/\.0$/, '')
+    return lang === 'ar' ? `${k} ألف ج.م` : `EGP ${k}K`
+  }
+  return lang === 'ar' ? `${n} ج.م` : `EGP ${n}`
 }
 
-export function listingPrice(l: Pick<Listing, 'price' | 'mode'>) {
-  return l.mode === 'rent' ? `${money(l.price)}/mo` : money(l.price)
+export function listingPrice(l: Pick<Listing, 'price' | 'mode'>, lang: Lang = 'en') {
+  return l.mode === 'rent' ? `${money(l.price, lang)}${lang === 'ar' ? '/شهر' : '/mo'}` : money(l.price, lang)
 }
 
-export function pinPrice(l: Pick<Listing, 'price' | 'mode'>) {
-  return l.mode === 'rent' ? `${shortMoney(l.price)}/mo` : shortMoney(l.price)
+export function pinPrice(l: Pick<Listing, 'price' | 'mode'>, lang: Lang = 'en') {
+  return l.mode === 'rent' ? `${shortMoney(l.price, lang)}${lang === 'ar' ? '/شهر' : '/mo'}` : shortMoney(l.price, lang)
 }
 
-export function formatDate(iso: string) {
-  return new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString('en-CA', { day: 'numeric', month: 'short', year: 'numeric' })
+export function formatDate(iso: string, lang: Lang = 'en') {
+  return new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
-export function plural(n: number, one: string, many = `${one}s`) {
-  return `${count(n)} ${n === 1 ? one : many}`
+export function plural(n: number, one: string, many = `${one}s`, lang: Lang = 'en') {
+  return `${count(n)} ${tr(lang, n === 1 ? one : many)}`
 }
 
 export function todayIso(offsetDays = 0) {

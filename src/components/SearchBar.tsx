@@ -2,6 +2,7 @@ import { ChevronDown, Search as SearchIcon } from 'lucide-react'
 import { useId, type FormEvent } from 'react'
 
 import { LOCATIONS, PRICE_BANDS, PROPERTY_TYPES, ROOMS, SEARCH_BAR } from '../content'
+import { useLang } from '../i18n'
 import { cx } from '../lib/cx'
 import type { Search } from '../lib/search'
 
@@ -24,10 +25,11 @@ export function BarSelect({
   'data-force'?: string
 }) {
   const id = useId()
+  const { t } = useLang()
   return (
     <div className={cx('group relative flex min-w-0 flex-col justify-center', className)} data-force={rest['data-force']}>
       <label htmlFor={id} className="mb-1.5 text-[0.875rem] leading-none text-night-muted">
-        {label}
+        {t(label)}
       </label>
       <div className="relative">
         <select
@@ -39,7 +41,7 @@ export function BarSelect({
         >
           {options.map((o) => (
             <option key={o.id} value={o.id}>
-              {o.label}
+              {t(o.label)}
             </option>
           ))}
         </select>
@@ -58,7 +60,7 @@ export function SearchBar({
   onChange,
   onSubmit,
   className,
-  submitLabel = SEARCH_BAR.submit,
+  submitLabel,
 }: {
   value: Search
   onChange: (next: Search) => void
@@ -66,6 +68,7 @@ export function SearchBar({
   className?: string
   submitLabel?: string
 }) {
+  const { t } = useLang()
   const set = (patch: Partial<Search>) => onChange({ ...value, ...patch })
   const commercial = value.mode === 'commercial'
   const types = PROPERTY_TYPES.filter((t) => (commercial ? ['any', 'office', 'retail'].includes(t.id) : !['office', 'retail'].includes(t.id)))
@@ -74,7 +77,7 @@ export function SearchBar({
     onSubmit()
   }
   return (
-    <form role="search" aria-label="Property search" onSubmit={submit} className={cx('on-dark bg-night text-white', className)}>
+    <form role="search" aria-label={t('Property search')} onSubmit={submit} className={cx('on-dark bg-night text-white', className)}>
       <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-6 gap-y-5 px-4 py-6 sm:px-8 md:grid-cols-4 lg:grid-cols-[repeat(4,minmax(0,1fr))_minmax(9rem,0.9fr)] lg:gap-x-[2.6%] lg:px-[4.2%] lg:py-0">
         <BarSelect className="lg:h-[7rem]" label={SEARCH_BAR.location} value={value.location} onChange={(location) => set({ location })} options={LOCATIONS} />
         <BarSelect className="lg:h-[7rem]" label={SEARCH_BAR.price} value={value.price} onChange={(price) => set({ price })} options={PRICE_BANDS[value.mode]} />
@@ -91,7 +94,7 @@ export function SearchBar({
           className="col-span-2 inline-flex h-12 items-center justify-center gap-3 bg-signal text-[1.25rem] font-normal text-ink transition-colors hover:bg-white md:col-span-4 lg:col-span-1 lg:h-auto lg:justify-end lg:bg-transparent lg:pr-[9%] lg:text-[1.375rem] lg:text-white lg:hover:bg-transparent lg:hover:text-signal"
         >
           <SearchIcon className="size-5 lg:size-[1.35rem]" strokeWidth={1.6} aria-hidden />
-          {submitLabel}
+          {submitLabel ? t(submitLabel) : t(SEARCH_BAR.submit)}
         </button>
       </div>
     </form>
