@@ -818,4 +818,17 @@ export const AR: Record<string, string> = {
   'Front view of Montaza Palace in Alexandria': 'واجهة قصر المنتزه بالإسكندرية',
   'Lighthouse and bridge at Montaza in Alexandria': 'الفنار والكوبري في المنتزه بالإسكندرية',
   'Alexandria skyline across the bay at sunset': 'أفق الإسكندرية عبر الخليج وقت الغروب',
+
+  // ---- Live chat -------------------------------------------------------------
+  'Live chat': 'دردشة مباشرة',
+  'Close chat': 'إغلاق الدردشة',
+  'Replies on WhatsApp': 'نرد عليك على واتساب',
+  'Hi! Tell us what you are looking for and we continue on WhatsApp.': 'أهلاً بك! قول لنا بتدور على إيه ونكمل الكلام على واتساب.',
+  'Write your message': 'اكتب رسالتك',
+  'Continue on WhatsApp': 'كمل على واتساب',
+  'Opens WhatsApp with your message for a direct reply.': 'تفتح واتساب برسالتك عشان يوصلك الرد مباشرة.',
+  'I would like to ask about your services.': 'عايز أستفسر عن خدماتكم.',
+  'Apartments for sale': 'شقق للبيع',
+  'Apartments for rent': 'شقق للإيجار',
+  'Sell or rent my home': 'أبيع أو أجّر وحدتي',
 }

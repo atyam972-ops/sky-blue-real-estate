@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 
 import { Footer } from './components/Footer'
+import { LiveChat } from './components/LiveChat'
 import { ToastProvider } from './components/Toast'
 import { LangProvider, useLang } from './i18n'
 import { StoreProvider } from './lib/store'
@@ -67,6 +68,7 @@ function Shell() {
             </main>
             <Footer />
           </div>
+          <LiveChat />
         </ToastProvider>
       </StoreProvider>
     </BrowserRouter>
