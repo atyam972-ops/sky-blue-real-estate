@@ -31,13 +31,13 @@ export function BarSelect({
       <label htmlFor={id} className="mb-1.5 text-[0.875rem] leading-none text-night-muted">
         {t(label)}
       </label>
-      <div className="relative">
+      <div className="relative min-w-0">
         <select
           id={id}
           value={value}
           disabled={disabled}
           onChange={(e) => onChange(e.target.value)}
-          className="peer h-10 w-full cursor-pointer appearance-none truncate border-b border-transparent bg-transparent pr-8 text-[1.0625rem] leading-none text-white transition-colors hover:border-night-muted group-data-[force=hover]:border-night-muted focus-visible:border-white group-data-[force=focus]:border-white disabled:cursor-not-allowed disabled:opacity-50 sm:text-[1.125rem] [&>option]:bg-night [&>option]:text-white"
+          className="peer h-10 w-full max-w-full cursor-pointer appearance-none overflow-hidden text-ellipsis whitespace-nowrap border-b border-transparent bg-transparent pe-8 text-[0.9375rem] leading-none text-white transition-colors hover:border-night-muted group-data-[force=hover]:border-night-muted focus-visible:border-white group-data-[force=focus]:border-white disabled:cursor-not-allowed disabled:opacity-50 sm:text-[1.125rem] [&>option]:bg-night [&>option]:text-white"
         >
           {options.map((o) => (
             <option key={o.id} value={o.id}>
@@ -45,7 +45,7 @@ export function BarSelect({
             </option>
           ))}
         </select>
-        <ChevronDown className="pointer-events-none absolute top-1/2 right-1 size-4 -translate-y-1/2 text-white transition-transform peer-focus-visible:rotate-180" aria-hidden />
+        <ChevronDown className="pointer-events-none absolute top-1/2 end-0 size-4 -translate-y-1/2 text-white transition-transform peer-focus-visible:rotate-180" aria-hidden />
       </div>
     </div>
   )
@@ -78,8 +78,14 @@ export function SearchBar({
   }
   return (
     <form role="search" aria-label={t('Property search')} onSubmit={submit} className={cx('on-dark bg-night text-white', className)}>
-      <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-6 gap-y-5 px-4 py-6 sm:px-8 md:grid-cols-4 lg:grid-cols-[repeat(4,minmax(0,1fr))_minmax(9rem,0.9fr)] lg:gap-x-[2.6%] lg:px-[4.2%] lg:py-0">
-        <BarSelect className="lg:h-[7rem]" label={SEARCH_BAR.location} value={value.location} onChange={(location) => set({ location })} options={LOCATIONS} />
+      <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-5 gap-y-4 px-4 py-5 sm:px-8 sm:py-6 md:grid-cols-4 md:gap-x-6 md:gap-y-5 lg:grid-cols-[repeat(4,minmax(0,1fr))_minmax(9rem,0.9fr)] lg:gap-x-[2.6%] lg:px-[4.2%] lg:py-0">
+        <BarSelect
+          className="col-span-2 md:col-span-1 lg:h-[7rem]"
+          label={SEARCH_BAR.location}
+          value={value.location}
+          onChange={(location) => set({ location })}
+          options={LOCATIONS}
+        />
         <BarSelect className="lg:h-[7rem]" label={SEARCH_BAR.price} value={value.price} onChange={(price) => set({ price })} options={PRICE_BANDS[value.mode]} />
         <BarSelect
           className="lg:h-[7rem]"
@@ -91,7 +97,7 @@ export function SearchBar({
         <BarSelect className="lg:h-[7rem]" label={SEARCH_BAR.rooms} value={value.rooms} onChange={(rooms) => set({ rooms })} options={ROOMS} disabled={commercial} />
         <button
           type="submit"
-          className="col-span-2 inline-flex h-12 items-center justify-center gap-3 bg-signal text-[1.25rem] font-normal text-ink transition-colors hover:bg-white md:col-span-4 lg:col-span-1 lg:h-auto lg:justify-end lg:bg-transparent lg:pr-[9%] lg:text-[1.375rem] lg:text-white lg:hover:bg-transparent lg:hover:text-signal"
+          className="inline-flex h-[3.25rem] items-center justify-center gap-2.5 self-end bg-signal px-3 text-[1.125rem] font-normal text-ink transition-colors hover:bg-white md:col-span-4 md:h-12 md:gap-3 md:text-[1.25rem] lg:col-span-1 lg:h-auto lg:justify-end lg:bg-transparent lg:pe-[9%] lg:text-[1.375rem] lg:text-white lg:hover:bg-transparent lg:hover:text-signal"
         >
           <SearchIcon className="size-5 lg:size-[1.35rem]" strokeWidth={1.6} aria-hidden />
           {submitLabel ? t(submitLabel) : t(SEARCH_BAR.submit)}

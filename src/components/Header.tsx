@@ -1,6 +1,7 @@
 import { Heart, Languages, Menu, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, NavLink, useLocation } from 'react-router'
 
 import { NAV, SITE } from '../content'
@@ -129,7 +130,7 @@ export function Header({ inset = false }: { inset?: boolean }) {
 }
 
 export function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
-  return <AnimatePresence>{open && <DrawerPanel onClose={onClose} />}</AnimatePresence>
+  return createPortal(<AnimatePresence>{open && <DrawerPanel onClose={onClose} />}</AnimatePresence>, document.body)
 }
 
 function DrawerPanel({ onClose }: { onClose: () => void }) {
@@ -137,7 +138,7 @@ function DrawerPanel({ onClose }: { onClose: () => void }) {
   const { t, lang } = useLang()
   useFocusTrap(true, ref, onClose)
   return (
-    <div className="fixed inset-0 z-[70] lg:hidden">
+    <div className="fixed inset-0 z-[80] lg:hidden">
       <motion.div className="absolute inset-0 bg-scrim/50" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
       <motion.div
         ref={ref}
@@ -148,9 +149,12 @@ function DrawerPanel({ onClose }: { onClose: () => void }) {
         animate={{ x: 0 }}
         exit={{ x: lang === 'ar' ? '-100%' : '100%' }}
         transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-        className={cx('absolute inset-y-0 flex w-[min(24rem,100%)] flex-col bg-signal px-4 pt-4 pb-8 sm:px-8', lang === 'ar' ? 'left-0' : 'right-0')}
+        className={cx(
+          'absolute inset-y-0 flex w-[min(24rem,100%)] flex-col overflow-y-auto overscroll-contain bg-signal px-4 pt-4 pb-8 shadow-float sm:px-8',
+          lang === 'ar' ? 'left-0' : 'right-0',
+        )}
       >
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex shrink-0 items-center justify-between gap-2">
           <Logo />
           <div className="flex items-center gap-1">
             <LangToggle />
@@ -159,18 +163,20 @@ function DrawerPanel({ onClose }: { onClose: () => void }) {
             </IconButton>
           </div>
         </div>
-        <nav aria-label={t('Menu')} className="mt-10 flex flex-col">
+        <nav aria-label={t('Menu')} className="mt-6 flex shrink-0 flex-col sm:mt-10">
           {[...NAV, { to: '/valuation', label: 'Valuation' }, { to: '/saved', label: 'Saved' }].map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
-              className={({ isActive }) => cx('border-b border-ink/25 py-3 font-display text-[2.5rem] leading-none tracking-[-0.05em]', isActive && 'font-medium')}
+              className={({ isActive }) =>
+                cx('border-b border-ink/25 py-2.5 font-display text-[2.125rem] leading-none tracking-[-0.05em] sm:py-3 sm:text-[2.5rem]', isActive && 'font-medium')
+              }
             >
               {t(item.label)}
             </NavLink>
           ))}
         </nav>
-        <div className="mt-auto space-y-1 text-[0.9375rem]">
+        <div className="mt-auto shrink-0 space-y-1 pt-8 text-[0.9375rem]">
           <a href={SITE.phoneHref} className="block py-2 font-medium tabular">
             {SITE.phone}
           </a>

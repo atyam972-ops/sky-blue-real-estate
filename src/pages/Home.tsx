@@ -43,7 +43,7 @@ function Hero() {
             </p>
           ))}
         </div>
-        <div className="relative z-20 flex lg:absolute lg:bottom-0 lg:left-[4.2%]">
+        <div className="relative z-20 flex px-4 sm:px-8 lg:absolute lg:bottom-0 lg:left-[4.2%] lg:px-0">
           <Segmented label="Search for" tone="night" size="sm" options={MODES} value={search.mode} onChange={setMode} />
         </div>
       </section>
