@@ -24,41 +24,41 @@ const COLOURS: { group: string; items: { name: string; hex: string; use: string 
   {
     group: 'Paper and ink',
     items: [
-      { name: 'paper', hex: '#f1f4f6', use: 'Page' },
-      { name: 'surface', hex: '#fbfcfd', use: 'Cards, inputs' },
-      { name: 'stone', hex: '#e2e8ed', use: 'Placeholders, tracks' },
-      { name: 'line', hex: '#d1dae1', use: 'Hairlines' },
-      { name: 'line-strong', hex: '#a2b1bd', use: 'Input borders' },
-      { name: 'ink', hex: '#10202f', use: 'Text, solid buttons' },
-      { name: 'ink-2', hex: '#263a4c', use: 'Body copy' },
-      { name: 'muted', hex: '#54687a', use: 'Secondary text' },
-      { name: 'faint', hex: '#8596a4', use: 'Placeholders only' },
+      { name: 'paper', hex: '#f2f1ee', use: 'Page' },
+      { name: 'surface', hex: '#fbfaf8', use: 'Cards, inputs' },
+      { name: 'stone', hex: '#e4e2dd', use: 'Placeholders, tracks' },
+      { name: 'line', hex: '#d3d0ca', use: 'Hairlines' },
+      { name: 'line-strong', hex: '#a9a59e', use: 'Input borders' },
+      { name: 'ink', hex: '#141414', use: 'Text, solid buttons' },
+      { name: 'ink-2', hex: '#2b2b2b', use: 'Body copy' },
+      { name: 'muted', hex: '#5a5853', use: 'Secondary text' },
+      { name: 'faint', hex: '#8d8a84', use: 'Placeholders only' },
     ],
   },
   {
     group: 'Night',
     items: [
-      { name: 'night', hex: '#16283a', use: 'Search bar, footer' },
-      { name: 'night-2', hex: '#223a52', use: 'Hover on night' },
-      { name: 'night-line', hex: '#3a536b', use: 'Lines on night' },
-      { name: 'night-muted', hex: '#a9bccd', use: 'Labels on night' },
+      { name: 'night', hex: '#1b1b1b', use: 'Search bar, footer' },
+      { name: 'night-2', hex: '#2a2a2a', use: 'Hover on night' },
+      { name: 'night-line', hex: '#444341', use: 'Lines on night' },
+      { name: 'night-muted', hex: '#b3b1ac', use: 'Labels on night' },
     ],
   },
   {
-    group: 'Sky',
+    group: 'Orange',
     items: [
-      { name: 'signal', hex: '#7fbbdf', use: 'Hero field, fills; ink text at AA' },
-      { name: 'signal-deep', hex: '#1f5f8b', use: 'Blue text on paper, hovers' },
-      { name: 'signal-soft', hex: '#dcecf7', use: 'Highlight tints' },
+      { name: 'signal', hex: '#e04a33', use: 'Hero field, fills; ink text at AA' },
+      { name: 'signal-deep', hex: '#b52b18', use: 'Orange text on paper, hovers' },
+      { name: 'signal-soft', hex: '#f7ddd6', use: 'Highlight tints' },
       { name: 'success', hex: '#2f6b48', use: 'Confirmations' },
-      { name: 'danger', hex: '#b3261e', use: 'Errors, falling prices' },
-      { name: 'scrim', hex: '#0b1622', use: 'Behind dialogs (60%)' },
+      { name: 'danger', hex: '#b52b18', use: 'Errors, falling prices' },
+      { name: 'scrim', hex: '#0d0d0d', use: 'Behind dialogs (60%)' },
     ],
   },
 ]
 
 const TYPE = [
-  { name: 'text-mega', cls: 'font-display text-mega', sample: 'Sky Blue', note: 'Hero wordmark, about word. 68–212px, -0.055em' },
+  { name: 'text-mega', cls: 'font-display text-mega', sample: 'Crestmoor', note: 'Hero wordmark, about word. 68–212px, -0.055em' },
   { name: 'text-display', cls: 'font-display text-display', sample: 'Listings', note: 'Page and section words. 52–176px' },
   { name: 'text-title', cls: 'font-display text-title tracking-[-0.05em]', sample: 'Similar homes', note: 'Sub-sections. 32–60px' },
   { name: 'text-lead', cls: 'text-lead', sample: 'We help clients find, sell and invest in property.', note: '17–20px, 1.3' },
@@ -146,7 +146,7 @@ export function Styleguide() {
   ]
   return (
     <>
-      <PageHero title="Style guide" lead="Tokens and components of the Sky Blue Real Estate site, drawn with the real components. States are pinned with data-force." />
+      <PageHero title="Style guide" lead="Tokens and components of the Crestmoor Estates site, drawn with the real components. States are pinned with data-force." />
       <Container className="pb-24">
         <nav aria-label="Style guide sections" className="sticky top-0 z-20 -mx-4 flex gap-1 overflow-x-auto bg-paper/95 px-4 py-3 no-scrollbar sm:mx-0 sm:px-0">
           {nav.map(([id, label]) => (
@@ -176,8 +176,8 @@ export function Styleguide() {
               </div>
             ))}
             <p className="max-w-2xl text-sm text-muted">
-              The Brand sky blue (#7fbbdf) sits over the deep navy from the office wall sign (#10202f) and carries ink text at AA; blue text on paper uses
-              signal-deep #1f5f8b.
+              The brand orange (#e04a33) sits over the near-black ink (#141414) and carries ink text at AA; orange text on paper uses
+              signal-deep #b52b18.
             </p>
           </div>
         </Block>
@@ -482,8 +482,8 @@ export function Styleguide() {
             <LineChart title="Price index, 12 months" labels={MONTHS} highlight="smouha" series={AREA_INSIGHTS.map((a) => ({ id: a.id, name: a.name, values: a.index }))} />
             <div className="space-y-8">
               <div className="grid grid-cols-2 gap-6">
-                <Stat value="5.0★" label="Google rating" />
-                <Stat value="47" label="Google reviews" />
+                <Stat value="4.8★" label="Client rating" />
+                <Stat value="126" label="Client reviews" />
               </div>
               <BarList rows={AREA_INSIGHTS.slice(0, 4).map((a, i) => ({ id: a.id, label: a.name, value: a.change, active: i === 1 }))} format={(n) => `${n.toFixed(1)}%`} />
               <div className="flex items-center gap-4 text-sm">

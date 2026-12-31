@@ -135,16 +135,16 @@ export function botReply(raw: string, lang: Lang): BotReply {
   if (has(RE.viewing))
     return {
       text: r(
-        'Happy to arrange a viewing. Send us the property or area and the day that suits you, and the agent will confirm the time. Office hours: Sat–Thu 10 AM–9 PM, Fri 10 AM–6 PM.',
-        'بكل سرور نرتبلك معاينة. ابعتلنا العقار أو المنطقة واليوم اللي يناسبك، والوسيط هيأكدلك الميعاد. مواعيد المكتب: السبت–الخميس 10 ص–9 م، والجمعة 10 ص–6 م.',
+        'Happy to arrange a viewing. Send us the property or area and the day that suits you, and the agent will confirm the time. Office hours: Monday to Saturday, 9 AM–6 PM.',
+        'بكل سرور نرتبلك معاينة. ابعتلنا العقار أو المنطقة واليوم اللي يناسبك، والوسيط هيأكدلك الميعاد. مواعيد المكتب: الإثنين–السبت، 9 صباحًا–6 مساءً.',
       ),
     }
 
   if (has(RE.office))
     return {
       text: r(
-        'Our office: Building 120, behind the Security Directorate, Ezbet Saad, Sidi Gaber, Alexandria. Open Sat–Thu 10 AM–9 PM and Fri 10 AM–6 PM. Phone and WhatsApp: 010 1689 2598.',
-        'مكتبنا: عمارة 120، بعد مديرية الأمن، عزبة سعد، سيدي جابر، الإسكندرية. مواعيد العمل: السبت–الخميس 10 ص–9 م، والجمعة 10 ص–6 م. التليفون وواتساب: 010 1689 2598.',
+        'Our office: Suite 310, 1180 Cedar Crest Road, Vancouver, British Columbia, Canada. Open Monday to Saturday, 9 AM–6 PM. Phone and WhatsApp: +1 604 555 0163.',
+        'مكتبنا: جناح 310، 1180 طريق سيدار كريست، فانكوفر، كولومبيا البريطانية، كندا. نفتح من الإثنين إلى السبت، 9 صباحًا–6 مساءً. التليفون وواتساب: +1 604 555 0163.',
       ),
       ...link('/office', 'Office photos and map', 'صور المكتب والموقع'),
     }
@@ -164,8 +164,8 @@ export function botReply(raw: string, lang: Lang): BotReply {
   if (has(RE.greeting))
     return {
       text: r(
-        'Welcome to Sky Blue Real Estate. Are you looking for a home for sale, a rental, parking, or a valuation for your own home?',
-        'أهلاً بك في سكاي بلو للعقارات. بتدور على شقة للبيع، إيجار، موقف سيارات، ولا عايز تقيّم عقارك؟',
+        'Welcome to Crestmoor Estates. Are you looking for a home for sale, a rental, parking, or a valuation for your own home?',
+        'أهلاً بك في كريستمور للعقارات. بتدور على شقة للبيع، إيجار، موقف سيارات، ولا عايز تقيّم عقارك؟',
       ),
     }
 

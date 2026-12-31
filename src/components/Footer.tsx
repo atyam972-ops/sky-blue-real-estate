@@ -13,7 +13,7 @@ export function Footer() {
   const chat = waLink(lang === 'ar' ? `مرحبًا ${SITE.name}، لدي سؤال.` : `Hello ${SITE.name}, I have a question.`)
   return (
     <footer className="on-dark relative bg-night text-white">
-      {/* A sky-blue edge that fades into the navy, to give the footer a touch of colour. */}
+      {/* An orange edge that fades into the footer, to give it a touch of colour. */}
       <div
         aria-hidden
         className="h-1.5 w-full rtl:rotate-180"
@@ -63,7 +63,7 @@ export function Footer() {
           </div>
         </div>
 
-        {/* WhatsApp callout on the brand sky blue */}
+        {/* WhatsApp callout on the brand orange */}
         <div className="mt-14 flex flex-col gap-5 bg-signal p-6 text-ink sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
             <h2 className="text-xl leading-tight font-medium tracking-[-0.02em]">{t(FOOTER.newsletter.title)}</h2>
@@ -89,11 +89,11 @@ export function Footer() {
             </div>
           ))}
           <div className="sm:justify-self-end">
-            <p className="font-medium text-white">{t('Google rating')}</p>
+            <p className="font-medium text-white">{t('Client rating')}</p>
             <p className="mt-2 flex items-center gap-2">
               <span className="text-2xl leading-none font-medium text-white tabular">{SITE.rating}</span>
               <Star className="size-5 fill-signal text-signal" aria-hidden />
-              <span>{L(lang, `from ${SITE.reviews} reviews`, `من ${SITE.reviews} مراجعة`)}</span>
+              <span>{L(lang, `from ${SITE.reviews} client reviews`, `من ${SITE.reviews} مراجعة من العملاء`)}</span>
             </p>
             <p className="mt-3">{t(SITE.hours)}</p>
             <a

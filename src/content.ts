@@ -2,20 +2,20 @@
 // first. Images all go through IMAGES so you can swap in real photography.
 
 export const SITE = {
-  name: 'Sky Blue Real Estate',
-  nameAr: 'سكاي بلو للعقارات',
-  short: 'Sky Blue',
-  tagline: 'Property across Alexandria',
-  phone: '010 1689 2598',
-  phoneHref: 'tel:+201016892598',
+  name: 'Crestmoor Estates',
+  nameAr: 'كريستمور للعقارات',
+  short: 'Crestmoor',
+  tagline: 'Independent property company',
+  phone: '+1 604 555 0163',
+  phoneHref: 'tel:+16045550163',
   /** WhatsApp number in international format, digits only. */
-  whatsapp: '201016892598',
-  address: 'Building 120, behind the Security Directorate, Ezbet Saad, Sidi Gaber, Alexandria',
-  addressAr: 'عمارة 120، بعد مديرية الأمن، عزبة سعد، سيدي جابر، الإسكندرية',
-  hours: 'Sat–Thu 10 AM–9 PM, Fri 10 AM–6 PM',
-  mapUrl: 'https://www.google.com/maps/place/?q=place_id:ChIJrXFRLszF9RQR_DCa0L2tsqs',
-  rating: '5.0',
-  reviews: 47,
+  whatsapp: '16045550163',
+  address: 'Suite 310, 1180 Cedar Crest Road, Vancouver, BC V6J 0A6, Canada',
+  addressAr: 'جناح 310، 1180 طريق سيدار كريست، فانكوفر، كولومبيا البريطانية V6J 0A6، كندا',
+  hours: 'Mon–Sat 9 AM–6 PM',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=1180+Cedar+Crest+Road+Vancouver+BC',
+  rating: '4.8',
+  reviews: 126,
   credit: 'Designed & developed by Mahmoud Atya Kasem',
 }
 
@@ -28,11 +28,11 @@ export const PHOTO_CREDITS =
 export const IMAGES = {
   heroTowers: { src: '/images/hero-towers.webp', alt: 'Two white residential towers and a low apartment block cut out against the page' },
   aboutFacade: { src: '/images/about-facade.webp', alt: 'Looking up at a dark concrete grid facade' },
-  officeSign: { src: '/images/office-sign.jpg', alt: 'Sky Blue Real Estate wall sign with the cloud and house logo on a navy wall' },
-  officeDesk: { src: '/images/office-desk.jpg', alt: 'Inside the Sky Blue Real Estate office: a desk, black leather seating and a patterned rug' },
-  officeView: { src: '/images/office-view.webp', alt: 'View from the Sky Blue Real Estate office over the Sidi Gaber square, palms and streets of Alexandria under a clear blue sky' },
-  officeDesks: { src: '/images/office-desks.webp', alt: 'Inside the Sky Blue Real Estate office: three desks with laptops, a wide window and a red and white rug on a checkered floor' },
-  officeWallSign: { src: '/images/office-wall-sign.webp', alt: 'The Sky Blue Real Estate sign board with the cloud and house logo on a white wall inside the office' },
+  officeReception: { src: '/images/office-reception.webp', alt: 'Reception desk with a light wood counter and an orange accent wall in the Crestmoor Estates office' },
+  officeMeeting: { src: '/images/office-meeting.webp', alt: 'Meeting room with a table and chairs beside a window looking over a harbour and mountains' },
+  officeDesks: { src: '/images/office-desks.webp', alt: 'Desks with computers and orange chairs in the Crestmoor Estates office' },
+  officeLounge: { src: '/images/office-lounge.webp', alt: 'Seating corner with two armchairs beside a window in the Crestmoor Estates office' },
+  officeExterior: { src: '/images/office-exterior.webp', alt: 'Glass and stone office building on a tree-lined street in Vancouver with mountains behind' },
   // Real photographs of Alexandria neighbourhoods, used for the listings and
   // developments. Photographers and licences are listed in PHOTO_CREDITS below.
   areaSmouhaTower: { src: '/images/area-smouha-tower.webp', alt: 'Modern tower on a Smouha street in Alexandria' },
@@ -76,10 +76,10 @@ export const NAV = [
 ] as const
 
 export const HERO = {
-  headline: 'Sky Blue',
+  headline: 'Crestmoor',
   paragraphs: [
     'We help clients find, sell and rent apartments, villas, shops and parking spaces across Alexandria.',
-    'From our office in Sidi Gaber we pair local market knowledge with honest, unhurried advice — and a quick reply on WhatsApp.',
+    'From our head office in Vancouver we pair market knowledge with honest, unhurried advice — and a quick reply on WhatsApp.',
   ],
 }
 
@@ -169,9 +169,9 @@ export const SEARCH_BAR = {
 // Office and agents
 // ---------------------------------------------------------------------------
 
-export type Office = 'sidi-gaber'
+export type Office = 'vancouver'
 export const OFFICES: { id: Office; name: string; address: string; hours: string; phone: string; x: number; y: number }[] = [
-  { id: 'sidi-gaber', name: 'Sidi Gaber, Alexandria', address: 'Building 120, behind the Security Directorate, Ezbet Saad, Sidi Gaber', hours: 'Sat–Thu 10:00–21:00, Fri 10:00–18:00', phone: '+20 10 1689 2598', x: 45, y: 45 },
+  { id: 'vancouver', name: 'Vancouver, British Columbia', address: 'Suite 310, 1180 Cedar Crest Road, Vancouver, BC V6J 0A6', hours: 'Mon–Sat 09:00–18:00', phone: '+1 604 555 0163', x: 45, y: 45 },
 ]
 
 export type Agent = {
@@ -190,14 +190,14 @@ export type Agent = {
 }
 
 export const AGENTS: Agent[] = [
-  { id: 'mohamed-adel', name: 'Mohamed Adel', role: 'Managing broker', office: 'sidi-gaber', specialties: ['Penthouses', 'Sea view'], languages: ['Arabic', 'English'], phone: '+20 10 1689 2598', years: 15, sold: 320, volume: 'EGP 1.4B', bio: 'Mohamed founded Sky Blue Real Estate in Sidi Gaber and still handles most of its sea-view and penthouse sales. Clients remember him for meeting them at the airport and answering every question late at night.', quote: 'Price it honestly and the right buyer finds you in a week.' },
-  { id: 'gamila-hassan', name: 'Gamila Hassan', role: 'Senior agent', office: 'sidi-gaber', specialties: ['Apartments', 'Sea view'], languages: ['Arabic', 'English', 'French'], phone: '+20 10 1689 2598', years: 12, sold: 264, volume: 'EGP 780M', bio: 'Gamila covers Gleem, Roushdy and San Stefano, and has helped many first-time buyers find their first apartment near the Corniche.', quote: 'The best flat in a building is rarely the most expensive one.' },
-  { id: 'mariam-fahmy', name: 'Mariam Fahmy', role: 'Senior agent', office: 'sidi-gaber', specialties: ['Apartments', 'Duplexes'], languages: ['Arabic', 'English'], phone: '+20 10 1689 2598', years: 9, sold: 198, volume: 'EGP 540M', bio: 'Mariam knows Smouha and Sidi Gaber street by street, from school catchments to the best time of day to visit a roof terrace.', quote: 'Show the home at the right hour and the decision makes itself.' },
-  { id: 'omar-sherif', name: 'Omar Sherif', role: 'New developments lead', office: 'sidi-gaber', specialties: ['New builds', 'Investment'], languages: ['Arabic', 'English'], phone: '+20 10 1689 2598', years: 10, sold: 212, volume: 'EGP 960M', bio: 'Omar leads launches for our developer partners, from the first price list to the final handover, and sits with buyers through every payment schedule.', quote: 'Read the contract twice. I will read it with you.' },
-  { id: 'nour-haddad', name: 'Nour Haddad', role: 'New homes consultant', office: 'sidi-gaber', specialties: ['New builds', 'Apartments'], languages: ['Arabic', 'English'], phone: '+20 10 1689 2598', years: 6, sold: 140, volume: 'EGP 410M', bio: 'Nour looks after released units at our new-build projects and keeps the price lists and floor plans up to date.', quote: 'Ask for the floor plan before you fall for the render.' },
-  { id: 'salma-ragab', name: 'Salma Ragab', role: 'Rentals manager', office: 'sidi-gaber', specialties: ['Rentals', 'Furnished'], languages: ['Arabic', 'English'], phone: '+20 10 1689 2598', years: 8, sold: 156, volume: 'EGP 230M', bio: 'Salma runs the rentals desk: furnished flats, family leases and long stays for visitors who want to settle in Alexandria.', quote: 'A good tenant is worth a year of peace of mind.' },
-  { id: 'karim-mansour', name: 'Karim Mansour', role: 'Commercial agent', office: 'sidi-gaber', specialties: ['Shops', 'Offices'], languages: ['Arabic', 'English'], phone: '+20 10 1689 2598', years: 11, sold: 124, volume: 'EGP 520M', bio: 'Karim handles shops, offices and clinics in Smouha and around Sidi Gaber station, and advises owners who want to lease a unit.', quote: 'Every lease is a story about cash flow. Tell it clearly.' },
-  { id: 'dina-rafik', name: 'Dina Rafik', role: 'Agent', office: 'sidi-gaber', specialties: ['Family homes', 'Villas'], languages: ['Arabic', 'English', 'French'], phone: '+20 10 1689 2598', years: 7, sold: 118, volume: 'EGP 360M', bio: 'Dina helps families find duplexes and villas in Roushdy and Montaza, from the first viewing to the move.', quote: 'Buyers decide in the first ninety seconds. Make them count.' },
+  { id: 'mohamed-adel', name: 'Mohamed Adel', role: 'Managing broker', office: 'vancouver', specialties: ['Penthouses', 'Sea view'], languages: ['Arabic', 'English'], phone: '+1 604 555 0163', years: 15, sold: 320, volume: 'EGP 1.4B', bio: 'Mohamed founded Crestmoor Estates and still handles most of its sea-view and penthouse sales. Clients remember him for meeting them at the airport and answering every question late at night.', quote: 'Price it honestly and the right buyer finds you in a week.' },
+  { id: 'gamila-hassan', name: 'Gamila Hassan', role: 'Senior agent', office: 'vancouver', specialties: ['Apartments', 'Sea view'], languages: ['Arabic', 'English', 'French'], phone: '+1 604 555 0163', years: 12, sold: 264, volume: 'EGP 780M', bio: 'Gamila covers Gleem, Roushdy and San Stefano, and has helped many first-time buyers find their first apartment near the Corniche.', quote: 'The best flat in a building is rarely the most expensive one.' },
+  { id: 'mariam-fahmy', name: 'Mariam Fahmy', role: 'Senior agent', office: 'vancouver', specialties: ['Apartments', 'Duplexes'], languages: ['Arabic', 'English'], phone: '+1 604 555 0163', years: 9, sold: 198, volume: 'EGP 540M', bio: 'Mariam knows Smouha and Sidi Gaber street by street, from school catchments to the best time of day to visit a roof terrace.', quote: 'Show the home at the right hour and the decision makes itself.' },
+  { id: 'omar-sherif', name: 'Omar Sherif', role: 'New developments lead', office: 'vancouver', specialties: ['New builds', 'Investment'], languages: ['Arabic', 'English'], phone: '+1 604 555 0163', years: 10, sold: 212, volume: 'EGP 960M', bio: 'Omar leads launches for our developer partners, from the first price list to the final handover, and sits with buyers through every payment schedule.', quote: 'Read the contract twice. I will read it with you.' },
+  { id: 'nour-haddad', name: 'Nour Haddad', role: 'New homes consultant', office: 'vancouver', specialties: ['New builds', 'Apartments'], languages: ['Arabic', 'English'], phone: '+1 604 555 0163', years: 6, sold: 140, volume: 'EGP 410M', bio: 'Nour looks after released units at our new-build projects and keeps the price lists and floor plans up to date.', quote: 'Ask for the floor plan before you fall for the render.' },
+  { id: 'salma-ragab', name: 'Salma Ragab', role: 'Rentals manager', office: 'vancouver', specialties: ['Rentals', 'Furnished'], languages: ['Arabic', 'English'], phone: '+1 604 555 0163', years: 8, sold: 156, volume: 'EGP 230M', bio: 'Salma runs the rentals desk: furnished flats, family leases and long stays for visitors who want to settle in Alexandria.', quote: 'A good tenant is worth a year of peace of mind.' },
+  { id: 'karim-mansour', name: 'Karim Mansour', role: 'Commercial agent', office: 'vancouver', specialties: ['Shops', 'Offices'], languages: ['Arabic', 'English'], phone: '+1 604 555 0163', years: 11, sold: 124, volume: 'EGP 520M', bio: 'Karim handles shops, offices and clinics in Smouha and around Sidi Gaber station, and advises owners who want to lease a unit.', quote: 'Every lease is a story about cash flow. Tell it clearly.' },
+  { id: 'dina-rafik', name: 'Dina Rafik', role: 'Agent', office: 'vancouver', specialties: ['Family homes', 'Villas'], languages: ['Arabic', 'English', 'French'], phone: '+1 604 555 0163', years: 7, sold: 118, volume: 'EGP 360M', bio: 'Dina helps families find duplexes and villas in Roushdy and Montaza, from the first viewing to the move.', quote: 'Buyers decide in the first ninety seconds. Make them count.' },
 ]
 
 // ---------------------------------------------------------------------------
@@ -238,14 +238,14 @@ export type Listing = {
 
 export const LISTINGS: Listing[] = [
   { id: 'smouha-sky-residence', title: 'Sky Residence', address: '12 Ahmed Shawky Street', area: 'Smouha', location: 'smouha', mode: 'buy', type: 'apartment', price: 4_200_000, beds: 3, baths: 2, sqft: 175, year: 2022, image: 'areaSmouhaClub', gallery: ['areaSmouhaClub', 'areaSmouhaTower', 'intLiving', 'intKitchen', 'intBedroom'], agent: 'mariam-fahmy', status: 'new', listed: '2026-12-10', x: 58, y: 52, summary: 'A bright third-floor apartment in a quiet Smouha street, close to the sporting club.', description: ['A well-kept 2022 apartment in a modern building with a lift and one parking space. Three bedrooms, a wide reception and a separate kitchen.', 'Smouha Sporting Club, the tram and the main shopping streets are all within a short walk.'], features: ['Lift', 'One parking space', 'Separate kitchen', 'Roof terrace share', 'Quiet street', 'Natural gas'] },
-  { id: 'sidi-gaber-penthouse', title: 'Sidi Gaber Penthouse', address: '14 May Street, behind the Security Directorate', area: 'Sidi Gaber', location: 'sidi-gaber', mode: 'buy', type: 'penthouse', price: 7_800_000, beds: 3, baths: 3, sqft: 220, year: 2020, image: 'areaSidiGaberBalconies', gallery: ['areaSidiGaberBalconies', 'areaSidiGaberSquare', 'areaSidiGaberCoast', 'intBedroom', 'intKitchen'], agent: 'mohamed-adel', status: 'open-house', listed: '2026-12-04', x: 45, y: 45, summary: 'A top-floor penthouse a minute from our own office, with a terrace over Sidi Gaber.', description: ['The whole upper floor with a private entrance, three bedrooms and a 60 m² terrace on two sides.', 'The terrace looks across the rooftops toward the sea. Two parking spaces and a storage room come with the unit.'], features: ['60 m² terrace', 'Private entrance', 'Two parking spaces', 'Storage room', 'Lift', 'Air conditioning'], openHouse: 'Sat 3 Jan, 14:00–17:00' },
+  { id: 'sidi-gaber-penthouse', title: 'Sidi Gaber Penthouse', address: '14 May Street, behind the Security Directorate', area: 'Sidi Gaber', location: 'sidi-gaber', mode: 'buy', type: 'penthouse', price: 7_800_000, beds: 3, baths: 3, sqft: 220, year: 2020, image: 'areaSidiGaberBalconies', gallery: ['areaSidiGaberBalconies', 'areaSidiGaberSquare', 'areaSidiGaberCoast', 'intBedroom', 'intKitchen'], agent: 'mohamed-adel', status: 'open-house', listed: '2026-12-04', x: 45, y: 45, summary: 'A top-floor penthouse steps from Sidi Gaber station, with a terrace over the square.', description: ['The whole upper floor with a private entrance, three bedrooms and a 60 m² terrace on two sides.', 'The terrace looks across the rooftops toward the sea. Two parking spaces and a storage room come with the unit.'], features: ['60 m² terrace', 'Private entrance', 'Two parking spaces', 'Storage room', 'Lift', 'Air conditioning'], openHouse: 'Sat 3 Jan, 14:00–17:00' },
   { id: 'gleem-corniche-apartment', title: 'Gleem Corniche Apartment', address: '310 El Geish Road', area: 'Gleem', location: 'gleem', mode: 'buy', type: 'sea-view', price: 6_900_000, beds: 3, baths: 2, sqft: 170, year: 2018, image: 'areaGleemBay', gallery: ['areaGleemBay', 'areaCornicheSeafront', 'intLiving', 'intKitchen', 'intBath'], agent: 'gamila-hassan', status: 'new', listed: '2026-12-08', x: 27, y: 42, summary: 'Full sea view on the Corniche, with a wide balcony over the water.', description: ['A sixth-floor apartment with an unobstructed view of the Mediterranean from the reception and the main bedroom.', 'Fully finished, air conditioned and offered with one covered parking space.'], features: ['Full sea view', 'Wide balcony', 'Covered parking', 'Air conditioning', 'Lift', '24-hour security'] },
   { id: 'roushdy-family-duplex', title: 'Roushdy Family Duplex', address: '7 Ismail El Falaky Street', area: 'Roushdy', location: 'roushdy', mode: 'buy', type: 'duplex', price: 5_600_000, beds: 4, baths: 3, sqft: 230, year: 2015, image: 'areaRoushdyStreet', gallery: ['areaRoushdyStreet', 'areaHeritageBuilding', 'intLiving', 'intKitchen', 'intBedroom'], agent: 'dina-rafik', status: null, listed: '2026-11-20', x: 35, y: 48, summary: 'A four-bedroom duplex on a leafy Roushdy street, close to the French schools.', description: ['Two floors joined by an internal stair: a formal reception and guest room below, four bedrooms above.', 'A private garden entrance opens onto a quiet side street. Suitable for a family that wants space near Roushdy schools.'], features: ['Private entrance', 'Four bedrooms', 'Guest room', 'One parking space', 'Near schools', 'Storage'] },
   { id: 'san-stefano-sea-view', title: 'San Stefano Sea View', address: '44 El Geish Road', area: 'San Stefano', location: 'san-stefano', mode: 'buy', type: 'sea-view', price: 9_500_000, beds: 3, baths: 3, sqft: 185, year: 2016, image: 'areaSanStefanoPlaza', gallery: ['areaSanStefanoPlaza', 'areaSanStefanoNight', 'areaSanStefanoStreet', 'intLiving', 'intBedroom'], agent: 'mohamed-adel', status: 'reduced', listed: '2026-10-28', x: 20, y: 38, summary: 'A high-floor apartment facing San Stefano bay, next to the mall and the tram.', description: ['Tenth floor with a glass-fronted reception facing the sea, an en-suite main bedroom and a maid’s room.', 'The building has a lift, a doorman and two parking spaces.'], features: ['Sea view', 'En-suite bedroom', 'Maid’s room', 'Two parking spaces', 'Doorman', 'Near San Stefano Mall'] },
   { id: 'sidi-bishr-furnished-flat', title: 'Sidi Bishr Furnished Flat', address: '19 El Horreya Road', area: 'Sidi Bishr', location: 'sidi-bishr', mode: 'rent', type: 'apartment', price: 18_000, beds: 2, baths: 1, sqft: 120, year: 2019, image: 'areaSidiBishrSkyline', gallery: ['areaSidiBishrSkyline', 'areaSidiBishrCorniche', 'intKitchen', 'intBedroom'], agent: 'salma-ragab', status: 'new', listed: '2026-12-12', x: 58, y: 37, summary: 'A furnished two-bedroom near the Sidi Bishr tram stop, ready to move into.', description: ['Fully furnished second-floor apartment with air conditioning in the reception and both bedrooms.', 'Available on a twelve-month lease. Water and building fees are included; electricity is metered.'], features: ['Fully furnished', '12-month lease', 'Air conditioning', 'Near tram', 'Lift', 'Pets considered'] },
   { id: 'smouha-corner-shop', title: 'Smouha Corner Shop', address: 'Fawzy Moaz Street', area: 'Smouha', location: 'smouha', mode: 'commercial', type: 'retail', price: 3_800_000, beds: 0, baths: 1, sqft: 65, year: 2011, image: 'areaCornerShop', gallery: ['areaCornerShop', 'areaSmouhaTower'], agent: 'karim-mansour', status: 'new', listed: '2026-12-06', x: 62, y: 55, summary: 'A corner shop with a wide frontage on a busy Smouha street, sold with a tenant in place.', description: ['Ground-floor shop with a glass front on two sides and a small mezzanine store.', 'Leased to a long-term tenant to 2029. Rent roll and contract available on request.'], features: ['Corner frontage', 'Tenanted to 2029', 'Mezzanine store', 'Two display windows', 'Busy street', 'Toilet'] },
   { id: 'montaza-garden-villa', title: 'Montaza Garden Villa', address: 'El Montaza Street', area: 'Montaza', location: 'montaza', mode: 'buy', type: 'villa', price: 18_500_000, beds: 5, baths: 4, sqft: 420, lot: 650, year: 2009, image: 'areaMontazaPalaceFront', gallery: ['areaMontazaPalaceFront', 'areaMontazaGardens', 'areaMontazaPalace', 'areaMontazaLighthouse', 'intLiving', 'intKitchen'], agent: 'omar-sherif', status: null, listed: '2026-09-30', x: 75, y: 32, summary: 'A detached villa with a 650 m² garden, five minutes from the Montaza palace gardens.', description: ['Two floors plus a roof: a wide reception, five bedrooms, a separate guest apartment and a garage.', 'The walled garden has a shaded seating area and space for three cars.'], features: ['650 m² garden', 'Guest apartment', 'Garage', 'Roof terrace', 'Walled garden', 'Near Montaza'] },
-  { id: 'sidi-gaber-parking', title: 'Sidi Gaber Parking Space', address: '14 May Street, garage level', area: 'Sidi Gaber', location: 'sidi-gaber', mode: 'rent', type: 'parking', price: 3_500, beds: 0, baths: 0, sqft: 14, year: 2019, image: 'areaStationCars', gallery: ['areaStationCars', 'areaStationPlatform'], agent: 'mohamed-adel', status: null, listed: '2026-11-25', x: 43, y: 42, summary: 'A covered parking space in a gated garage a minute from our office, on a monthly lease.', description: ['One marked space in a covered garage on 14 May Street, behind the Security Directorate.', 'Monthly or yearly lease, with a remote for the gate.'], features: ['Covered garage', 'Remote gate', 'Monthly or yearly', 'Marked space', 'Close to Sidi Gaber station'] },
+  { id: 'sidi-gaber-parking', title: 'Sidi Gaber Parking Space', address: '14 May Street, garage level', area: 'Sidi Gaber', location: 'sidi-gaber', mode: 'rent', type: 'parking', price: 3_500, beds: 0, baths: 0, sqft: 14, year: 2019, image: 'areaStationCars', gallery: ['areaStationCars', 'areaStationPlatform'], agent: 'mohamed-adel', status: null, listed: '2026-11-25', x: 43, y: 42, summary: 'A covered parking space in a gated garage a minute from Sidi Gaber station, on a monthly lease.', description: ['One marked space in a covered garage on 14 May Street, behind the Security Directorate.', 'Monthly or yearly lease, with a remote for the gate.'], features: ['Covered garage', 'Remote gate', 'Monthly or yearly', 'Marked space', 'Close to Sidi Gaber station'] },
   { id: 'smouha-admin-office', title: 'Smouha Admin Office', address: 'Victor Emanuel Square', area: 'Smouha', location: 'smouha', mode: 'commercial', type: 'office', price: 2_900_000, beds: 0, baths: 2, sqft: 140, year: 2014, image: 'areaSmouhaTower', gallery: ['areaSmouhaTower', 'areaSmouhaClub'], agent: 'karim-mansour', status: null, listed: '2026-11-02', x: 55, y: 49, summary: 'A whole floor ready for a clinic or admin office, overlooking Smouha square.', description: ['Second-floor office of 140 m² with an open plan, two rooms, a kitchenette and two toilets.', 'Suitable for a clinic, an accounting office or a small company headquarters.'], features: ['Whole floor', 'Two rooms', 'Kitchenette', 'Lift', 'Two parking spaces', 'Main square'] },
   { id: 'gleem-furnished-flat', title: 'Gleem Furnished Apartment', address: '12 Sidi Gaber Street, Gleem', area: 'Gleem', location: 'gleem', mode: 'rent', type: 'apartment', price: 25_000, beds: 3, baths: 2, sqft: 160, year: 2017, image: 'areaCornicheBuildings', gallery: ['areaCornicheBuildings', 'areaHeritageBuilding', 'intLiving', 'intKitchen', 'intBedroom'], agent: 'salma-ragab', status: 'open-house', listed: '2026-11-15', x: 30, y: 45, summary: 'A three-bedroom furnished apartment two blocks from the Corniche, short or long stays.', description: ['Fourth floor with a sea glimpse from the balcony, furnished in a calm modern style.', 'Available furnished from one month upwards. Housekeeping can be arranged.'], features: ['Furnished', 'Sea glimpse', 'Flexible stay', 'Air conditioning', 'Lift', 'Washer and dryer'], openHouse: 'Fri 2 Jan, 15:00–18:00' },
   { id: 'sidi-gaber-rooftop', title: 'Sidi Gaber Rooftop Apartment', address: '14 May Street, roof floor', area: 'Sidi Gaber', location: 'sidi-gaber', mode: 'buy', type: 'apartment', price: 3_100_000, beds: 2, baths: 1, sqft: 110, year: 2012, image: 'areaSidiGaberSquare', gallery: ['areaSidiGaberSquare', 'areaSidiGaberBalconies', 'intKitchen', 'intBedroom'], agent: 'mariam-fahmy', status: null, listed: '2026-11-08', x: 42, y: 41, summary: 'A two-bedroom roof-floor apartment with its own terrace, steps from Sidi Gaber station.', description: ['A quiet two-bedroom with a private 30 m² terrace and a wide reception.', 'The building is well maintained, with a lift, a doorman and a shared water tank.'], features: ['Private terrace', 'Lift', 'Doorman', 'Wide reception', 'Near Sidi Gaber station'] },
@@ -289,7 +289,7 @@ export const DEVELOPMENTS: Development[] = [
     name: 'Sky Tower Smouha',
     area: 'Smouha',
     location: 'smouha',
-    developer: 'Sky Blue Developments',
+    developer: 'Crestmoor Developments',
     architect: 'Alexandria Design Studio',
     completion: 'Spring 2028',
     stage: 'Pre-sale',
@@ -315,7 +315,7 @@ export const DEVELOPMENTS: Development[] = [
     name: 'Gleem Bay Residences',
     area: 'Gleem',
     location: 'gleem',
-    developer: 'Sky Blue Developments',
+    developer: 'Crestmoor Developments',
     architect: 'Lune Partners',
     completion: 'Autumn 2027',
     stage: 'Under construction',
@@ -340,7 +340,7 @@ export const DEVELOPMENTS: Development[] = [
     name: 'Montaza Gardens',
     area: 'Montaza',
     location: 'montaza',
-    developer: 'Sky Blue Developments',
+    developer: 'Crestmoor Developments',
     architect: 'Alexandria Design Studio',
     completion: 'Move in now',
     stage: 'Move-in ready',
@@ -425,13 +425,13 @@ export const VALUATION = {
 
 export const HOME = {
   aboutWord: 'About',
-  aboutLead: 'Sky Blue Real Estate is an independent property company in Sidi Gaber, Alexandria, rated 5.0 on Google by 47 clients.',
-  aboutBody: 'We buy, sell and rent apartments, villas, shops, offices and parking spaces across Alexandria. Most of our business comes from people who know our team, met us at the office on 14 May Street, or sent us a message on WhatsApp.',
+  aboutLead: 'Crestmoor Estates is an independent property company with its head office in Vancouver, Canada, and a listings desk covering Alexandria.',
+  aboutBody: 'We buy, sell and rent apartments, villas, shops, offices and parking spaces across Alexandria. Most of our business comes from people who know our team, meet us at the office, or send us a message on WhatsApp.',
   stats: [
-    { value: '5.0★', label: 'Google rating' },
-    { value: '47', label: 'Google reviews' },
-    { value: 'Sat–Thu', label: 'Open 10 AM–9 PM' },
-    { value: 'Sidi Gaber', label: 'Alexandria office' },
+    { value: '4.8★', label: 'Client rating' },
+    { value: '126', label: 'Client reviews' },
+    { value: 'Mon–Sat', label: 'Open 9 AM–6 PM' },
+    { value: 'Vancouver', label: 'Head office' },
   ],
   featuredWord: 'Listings',
   featuredLead: 'A few homes our agents are showing this week.',
@@ -454,11 +454,11 @@ export const HOME = {
 
 export const ABOUT = {
   title: 'About',
-  lead: 'Sky Blue Real Estate is an independent property company in Sidi Gaber, Alexandria. We sell, rent and advise on apartments, villas, shops, offices and parking spaces across the city.',
+  lead: 'Crestmoor Estates is an independent property company with its head office in Vancouver, Canada. We sell, rent and advise on apartments, villas, shops, offices and parking spaces across Alexandria.',
   sections: [
-    { title: 'Where we are', body: 'Building 120, behind the Security Directorate, Ezbet Saad, Sidi Gaber, Alexandria. Open Saturday to Thursday 10 AM–9 PM and Friday 10 AM–6 PM. Call or message us on WhatsApp on 010 1689 2598.' },
+    { title: 'Where we are', body: 'Suite 310, 1180 Cedar Crest Road, Vancouver, BC V6J 0A6, Canada. Open Monday to Saturday 9 AM–6 PM. Call or message us on WhatsApp on +1 604 555 0163.' },
     { title: 'How we work', body: 'One agent leads every client from first call to handover. We price from real sales in the area, show you the costs up front, and never list a home we do not believe we can sell.' },
-    { title: 'What clients say', body: 'Rated 5.0 out of 5 from 47 Google reviews. Clients tell us about fast replies, honest advice and help from the first viewing through to moving day.' },
+    { title: 'What clients say', body: 'Rated 4.8 out of 5 from 126 client reviews. Clients tell us about fast replies, honest advice and help from the first viewing through to moving day.' },
   ],
   values: [
     { title: 'Honest numbers', body: 'Every valuation comes with the sales it is based on.' },
@@ -479,12 +479,12 @@ export const SAVED = {
 }
 
 export const FOOTER = {
-  blurb: 'Independent real estate company in Sidi Gaber, Alexandria. Apartments and units for sale and rent, shops, offices and parking spaces.',
+  blurb: 'Independent property company with its head office in Vancouver, Canada, and a listings desk covering Alexandria.',
   columns: [
     { title: 'Property', links: [{ to: '/search', label: 'Homes for sale' }, { to: '/search?mode=rent', label: 'Rentals' }, { to: '/search?mode=commercial', label: 'Commercial' }, { to: '/developments', label: 'New homes' }] },
     { title: 'Advice', links: [{ to: '/valuation', label: 'Valuation' }, { to: '/insights', label: 'Market insights' }, { to: '/agents', label: 'Find an agent' }, { to: '/saved', label: 'Saved' }] },
     { title: 'Company', links: [{ to: '/about', label: 'About' }, { to: '/office', label: 'Office photos' }, { to: '/about#contact', label: 'Contact' }, { to: '/styleguide', label: 'Style guide' }] },
   ],
   newsletter: { title: 'Chat on WhatsApp', body: 'Questions about a home, a viewing or a price? Send us a message and we will reply during opening hours.', button: 'Message us on WhatsApp' },
-  legal: '© 2026 Sky Blue Real Estate. All rights reserved.',
+  legal: '© 2026 Crestmoor Estates. A fictional company for this template.',
 }

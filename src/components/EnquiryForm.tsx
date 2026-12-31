@@ -108,7 +108,7 @@ export function EnquiryForm({
           form.message ? `الرسالة: ${form.message}` : '',
         ]
       : [
-          `Hello Sky Blue Real Estate,`,
+          `Hello ${SITE.name},`,
           `${KIND_LABEL[kind]}: ${subject}`,
           viewing ? `Preferred day: ${formatDate(form.date)} at ${form.time}` : '',
           `Name: ${form.name}`,

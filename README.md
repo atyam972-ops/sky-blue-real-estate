@@ -1,14 +1,14 @@
-# Sky Blue Real Estate — سكاي بلو للعقارات
+# Crestmoor Estates — كريستمور للعقارات
 
-Marketing site for Sky Blue Real Estate Company, Alexandria (سيدي جابر).
+Demo site for the fictional company Crestmoor Estates, with a head office in Vancouver, Canada, and a listings desk covering Alexandria.
 Built with Vite, React 19, Tailwind CSS v4 and TypeScript.
 
 - **Arabic / English**: Arabic is the default UI (RTL, Arabic font). The switch is in the header; the choice is saved on the device (`localStorage`, key `skyblue:lang:v1`). English strings are the i18n keys; the Arabic dictionary is in `src/i18n-ar.ts`.
 - **Pages**: Home, Search (`/search`), Property (`/property/:id`), Developments, Agents, Valuation, Insights, Saved, About, Office (`/office`), Styleguide, 404. All routes are client-side (SPA).
 - **Forms**: every form (viewing, question, valuation, agent message, contact) opens WhatsApp with a ready message. No backend is needed.
 - **Content**: listings, developments, agents, offices and images live in `src/content.ts`. All prices are in EGP (ج.م).
-- **Images**: real photos of Alexandria areas (`public/images/area-*.webp`), office photos and interiors. Credits are in `PHOTO_CREDITS` and shown in the footer.
-- **Design**: brand colours navy `#10202f`, sky `#7fbbdf`, deep `#1f5f8b`; shared UI in `src/components`.
+- **Images**: place photos of Alexandria areas (`public/images/area-*.webp`, Wikimedia Commons, credits in `PHOTO_CREDITS`), illustrative office photos (`public/images/office-*.webp`) and interiors.
+- **Design**: brand colours ink `#141414`, orange `#e04a33`, deep orange `#b52b18`; shared UI in `src/components`.
 
 ## Run it
 

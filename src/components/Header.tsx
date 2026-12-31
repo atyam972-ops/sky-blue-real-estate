@@ -18,31 +18,23 @@ export function Logo({ tone = 'ink', className }: { tone?: 'ink' | 'light'; clas
     <Link
       to="/"
       aria-label={lang === 'ar' ? `${SITE.nameAr}، الصفحة الرئيسية` : `${SITE.name}, home`}
-      className={cx('inline-flex min-h-10 items-center gap-2.5 whitespace-nowrap', tone === 'light' ? 'text-white' : 'text-ink', className)}
+      className={cx('inline-flex min-h-10 items-center gap-2.5 text-[1.0625rem] font-semibold tracking-[-0.03em] whitespace-nowrap', tone === 'light' ? 'text-white' : 'text-ink', className)}
     >
-      <LogoMark className="h-10 w-11 shrink-0" tone={tone} />
-      <span className="flex flex-col leading-none">
-        <span className="text-[1.0625rem] font-semibold tracking-[0.01em]">
-          <span className={tone === 'light' ? 'text-signal' : 'text-signal-deep'}>SKY</span> BLUE
-        </span>
-        <span className={cx('mt-1 text-[0.5rem] font-medium tracking-[0.22em] uppercase', tone === 'light' ? 'text-white/75' : 'text-ink/65')}>
-          Real Estate Company
-        </span>
+      <LogoMark className="size-7 shrink-0" tone={tone} />
+      <span>
+        {SITE.short}
+        <span className="font-normal"> Estates</span>
       </span>
     </Link>
   )
 }
 
-/** The wall mark: an outlined cloud above an outlined house with a four-pane window. */
+/** The house mark: a square with a simple pitched-roof house cut out in the brand orange. */
 export function LogoMark({ className, tone = 'ink' }: { className?: string; tone?: 'ink' | 'light' }) {
-  const cloud = tone === 'light' ? '#ffffff' : '#10202f'
-  const house = tone === 'light' ? '#7fbbdf' : '#1f5f8b'
   return (
-    <svg viewBox="0 0 64 56" className={className} aria-hidden fill="none" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
-      <path d="M14 24h32a6 6 0 0 0 1.5-11.8 7.5 7.5 0 0 0-13.7-2.6A6.5 6.5 0 0 0 14 24z" stroke={cloud} />
-      <path d="M32 26 6 44M32 26l26 18M13 39v13h38V39" stroke={house} />
-      <rect x="25" y="39" width="14" height="13" rx="1" stroke={house} />
-      <path d="M32 39v13M25 45.5h14" stroke={house} strokeWidth={2.4} />
+    <svg viewBox="0 0 28 28" className={className} aria-hidden>
+      <rect width="28" height="28" fill={tone === 'light' ? '#fff' : '#141414'} />
+      <path d="M5 21V12.5L14 6l9 6.5V21h-5v-5.5h-8V21z" fill={tone === 'light' ? '#141414' : '#e04a33'} />
     </svg>
   )
 }
@@ -87,8 +79,8 @@ function SavedLink({ className }: { className?: string }) {
 }
 
 /**
- * The nav row that sits on the sky-blue field. On the home page it starts at
- * the hero's blue column (the photograph takes the left third), elsewhere it
+ * The nav row that sits on the brand orange field. On the home page it starts at
+ * the hero's orange column (the photograph takes the left third), elsewhere it
  * spans the page.
  */
 export function Header({ inset = false }: { inset?: boolean }) {

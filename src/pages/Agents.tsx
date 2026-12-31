@@ -53,7 +53,7 @@ export function Agents() {
     <>
       <PageHero
         title={t('Agents')}
-        lead={t('Our team works from one office in Sidi Gaber, each covering the Alexandria neighbourhoods they know best. Find the right one by specialty or language.')}
+        lead={t('Our team works from our office in Vancouver, with agents covering the Alexandria neighbourhoods they know best. Find the right one by specialty or language.')}
       />
       <Section className="pt-10 sm:pt-14">
         <Container>

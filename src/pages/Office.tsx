@@ -6,19 +6,19 @@ import { Lightbox } from '../components/Lightbox'
 import { PageHero } from '../components/PageHero'
 import { Photo } from '../components/Photo'
 import { Reveal } from '../components/Reveal'
-import { IMAGES, OFFICES, SITE, type ImageKey } from '../content'
+import { IMAGES, SITE, type ImageKey } from '../content'
 import { L, useLang } from '../i18n'
 import { cx } from '../lib/cx'
 import { waLink } from '../lib/whatsapp'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
-/** Photos of the office in Sidi Gaber, taken from our Google Business Profile. */
+/** Illustrative photos of the head office in Vancouver, British Columbia. */
 const OFFICE_PHOTOS: { image: ImageKey; caption: string }[] = [
-  { image: 'officeView', caption: 'View over Sidi Gaber square' },
-  { image: 'officeDesks', caption: 'Inside the office' },
-  { image: 'officeWallSign', caption: 'Our sign on the wall' },
-  { image: 'officeDesk', caption: 'The desk and seating' },
-  { image: 'officeSign', caption: 'The Sky Blue sign' },
+  { image: 'officeReception', caption: 'Reception desk' },
+  { image: 'officeMeeting', caption: 'Meeting room' },
+  { image: 'officeDesks', caption: 'Our desks' },
+  { image: 'officeLounge', caption: 'Seating by the window' },
+  { image: 'officeExterior', caption: 'The building entrance' },
 ]
 
 /** One photo in the gallery. It opens in the full-screen viewer on click. */
@@ -72,13 +72,12 @@ function GalleryPhoto({
 export function Office() {
   const { t, lang } = useLang()
   useDocumentTitle('Our office')
-  const office = OFFICES[0]
   const [photo, setPhoto] = useState<number | null>(null)
   return (
     <>
       <PageHero
         title={t('Our office')}
-        lead={t('Our office in Sidi Gaber, Alexandria. Come in for a coffee, look at floor plans, or send us a message on WhatsApp before you visit.')}
+        lead={t('Our office in Vancouver, British Columbia. Come in for a coffee, look at floor plans, or send us a message on WhatsApp before you visit.')}
       />
       <Section className="pt-10 sm:pt-14">
         <Container>
@@ -104,8 +103,8 @@ export function Office() {
           <Reveal delay={0.25} className="mt-10 border border-ink bg-surface p-5 sm:p-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-sm text-muted">{L(lang, 'Sky Blue Real Estate', SITE.nameAr)}</p>
-                <p className="mt-1 text-xl font-medium tracking-[-0.02em]">{t('Sidi Gaber office')}</p>
+                <p className="text-sm text-muted">{L(lang, SITE.name, SITE.nameAr)}</p>
+                <p className="mt-1 text-xl font-medium tracking-[-0.02em]">{t('Vancouver office')}</p>
               </div>
               <div className="flex flex-wrap gap-3">
                 <a href={SITE.mapUrl} target="_blank" rel="noopener noreferrer" className="btn btn-solid btn-md">
@@ -114,7 +113,11 @@ export function Office() {
                 </a>
                 <a
                   href={waLink(
-                    L(lang, `Hello ${SITE.name}, I would like to visit your office in Sidi Gaber.`, `مرحبًا ${SITE.name}، أود زيارة مكتبكم في سيدي جابر.`),
+                    L(
+                      lang,
+                      `Hello ${SITE.name}, I would like to visit your office in Vancouver.`,
+                      `مرحبًا ${SITE.name}، أود زيارة مكتبكم في فانكوفر.`,
+                    ),
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -142,15 +145,18 @@ export function Office() {
               </li>
               <li className="flex gap-3">
                 <Star className="mt-1 size-4 shrink-0 text-signal-deep" aria-hidden />
-                <span>{L(lang, `${SITE.rating} ★ from ${SITE.reviews} Google reviews`, `${SITE.rating} ★ من ${SITE.reviews} مراجعة على جوجل`)}</span>
+                <span>
+                  {L(
+                    lang,
+                    `${SITE.rating} ★ from ${SITE.reviews} client reviews`,
+                    `${SITE.rating} ★ من ${SITE.reviews} مراجعة من العملاء`,
+                  )}
+                </span>
               </li>
             </ul>
           </Reveal>
           <p className="mt-4 text-sm text-muted">
-            {t('Photos of our office at {address}, Alexandria. More photos and client reviews are on our Google Maps listing.').replace(
-              '{address}',
-              t(office.address),
-            )}
+            {t('Photos of our office in Vancouver, British Columbia. Our team replies on WhatsApp during opening hours.')}
           </p>
         </Container>
       </Section>
@@ -160,7 +166,7 @@ export function Office() {
             <h2 className="font-display text-title tracking-[-0.05em]">{t('Find us')}</h2>
             <p className="mt-4 max-w-xl text-lead">
               {t(
-                'We are on 14 May Street in Sidi Gaber, in building 120 just behind the Security Directorate (مديرية الأمن). Parking spaces are available on the street and in the garage next door.',
+                'We are at Suite 310, 1180 Cedar Crest Road in Vancouver, British Columbia. Street parking and visitor parking are available on site.',
               )}
             </p>
             <p className="mt-4 max-w-xl text-ink-2" dir="rtl" lang="ar">
@@ -170,15 +176,15 @@ export function Office() {
           <div className="border border-ink bg-surface p-5 sm:p-6">
             <p className="text-sm text-muted">{t('Opening hours')}</p>
             <ul className="mt-3 divide-y divide-line text-[0.9375rem]">
-              {['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'].map((d) => (
+              {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map((d) => (
                 <li key={d} className="flex justify-between gap-3 py-2">
                   <span>{t(d)}</span>
-                  <span className="tabular">{L(lang, '10 AM–9 PM', '10 صباحًا–9 مساءً')}</span>
+                  <span className="tabular">{L(lang, '9 AM–6 PM', '9 صباحًا–6 مساءً')}</span>
                 </li>
               ))}
               <li className="flex justify-between gap-3 py-2">
-                <span>{t('Friday')}</span>
-                <span className="tabular">{L(lang, '10 AM–6 PM', '10 صباحًا–6 مساءً')}</span>
+                <span>{t('Sunday')}</span>
+                <span className="tabular">{t('Closed')}</span>
               </li>
             </ul>
           </div>

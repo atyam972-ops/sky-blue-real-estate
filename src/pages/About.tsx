@@ -83,7 +83,7 @@ export function About() {
               </a>
               <p className="pt-2 text-base text-muted">{t(SITE.hours)}</p>
               <a href={SITE.mapUrl} target="_blank" rel="noopener noreferrer" className="link-line inline-flex min-h-10 items-center">
-                {t('View on Google Maps')} · {L(lang, `${SITE.rating} ★ (${SITE.reviews} reviews)`, `${SITE.rating} ★ (${SITE.reviews} مراجعة)`)}
+                {t('View on Google Maps')} · {L(lang, `${SITE.rating} ★ (${SITE.reviews} client reviews)`, `${SITE.rating} ★ (${SITE.reviews} مراجعة من العملاء)`)}
               </a>
             </div>
             <ul className="mt-10 grid gap-6 sm:grid-cols-2">
@@ -97,7 +97,7 @@ export function About() {
             </ul>
           </div>
           <div className="border border-ink bg-surface p-5 sm:p-8">
-            <EnquiryForm kind="contact" subject={t('General enquiry')} to="The Sky Blue team" submitLabel="Send on WhatsApp" messageLabel="How can we help?" />
+            <EnquiryForm kind="contact" subject={t('General enquiry')} to="The Crestmoor team" submitLabel="Send on WhatsApp" messageLabel="How can we help?" />
           </div>
         </Container>
       </Section>

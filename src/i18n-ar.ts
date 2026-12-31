@@ -3,18 +3,8 @@
 
 export const AR: Record<string, string> = {
   // ---- Site, navigation, search vocabulary --------------------------------
-  'Property across Alexandria': 'عقارات في الإسكندرية',
-  'Building 120, behind the Security Directorate, Ezbet Saad, Sidi Gaber, Alexandria':
-    'عمارة 120، بعد مديرية الأمن، عزبة سعد، سيدي جابر، الإسكندرية',
-  'Building 120, behind the Security Directorate, Ezbet Saad, Sidi Gaber':
-    'عمارة 120، بعد مديرية الأمن، عزبة سعد، سيدي جابر',
-  'Sat–Thu 10 AM–9 PM, Fri 10 AM–6 PM': 'السبت–الخميس 10 صباحًا–9 مساءً، الجمعة 10 صباحًا–6 مساءً',
-  'Sat–Thu 10:00–21:00, Fri 10:00–18:00': 'السبت–الخميس 10:00–21:00، الجمعة 10:00–18:00',
-  'Sat–Thu': 'السبت–الخميس',
   Alexandria: 'الإسكندرية',
-  'Building 120': 'عمارة 120',
   'behind the Security Directorate': 'بعد مديرية الأمن',
-  'Ezbet Saad': 'عزبة سعد',
 
   About: 'من نحن',
   Listings: 'العقارات',
@@ -111,7 +101,7 @@ export const AR: Record<string, string> = {
   'Salma Ragab': 'سلمى رجب',
   'Karim Mansour': 'كريم منصور',
   'Dina Rafik': 'دينا رفيق',
-  'The Sky Blue team': 'فريق سكاي بلو',
+  'The Crestmoor team': 'فريق كريستمور',
 
   // ---- Agent quotes and bios ------------------------------------------------
   'Price it honestly and the right buyer finds you in a week.': 'قدّر السعر بصدق، وسيجدك المشتري المناسب في أسبوع.',
@@ -122,8 +112,8 @@ export const AR: Record<string, string> = {
   'A good tenant is worth a year of peace of mind.': 'المستأجر الجيد يساوي سنة من راحة البال.',
   'Every lease is a story about cash flow. Tell it clearly.': 'كل عقد إيجار قصة عن التدفق النقدي. احكِها بوضوح.',
   'Buyers decide in the first ninety seconds. Make them count.': 'المشتري يقرر في أول تسعين ثانية. اجعلها تهم.',
-  'Mohamed founded Sky Blue Real Estate in Sidi Gaber and still handles most of its sea-view and penthouse sales. Clients remember him for meeting them at the airport and answering every question late at night.':
-    'أسّس محمد شركة سكاي بلو للعقارات في سيدي جابر، وما زال يتولى معظم مبيعات الإطلالة البحرية والبنتهاوس فيها. يتذكره العملاء لأنه كان يستقبلهم في المطار ويجيب على كل سؤال حتى وقت متأخر من الليل.',
+  'Mohamed founded Crestmoor Estates and still handles most of its sea-view and penthouse sales. Clients remember him for meeting them at the airport and answering every question late at night.':
+    'أسّس محمد شركة كريستمور للعقارات، وما زال يتولى معظم مبيعات الإطلالة البحرية والبنتهاوس فيها. يتذكره العملاء لأنه كان يستقبلهم في المطار ويجيب على كل سؤال حتى وقت متأخر من الليل.',
   'Gamila covers Gleem, Roushdy and San Stefano, and has helped many first-time buyers find their first apartment near the Corniche.':
     'تغطي جميلة جليم ورشدي وسان ستيفانو، وساعدت كثيرًا من المشترين الجدد في العثور على أول شقة قرب الكورنيش.',
   'Mariam knows Smouha and Sidi Gaber street by street, from school catchments to the best time of day to visit a roof terrace.':
@@ -232,8 +222,8 @@ export const AR: Record<string, string> = {
     'شقة بحالة جيدة من سنة 2022 في عمارة حديثة بها أسانسير وموقف سيارة واحد. ثلاث غرف نوم، وريسبشن واسع، ومطبخ منفصل.',
   'Smouha Sporting Club, the tram and the main shopping streets are all within a short walk.':
     'نادي سموحة الرياضي والترام والشوارع التجارية الرئيسية كلها على مسافة قصيرة سيرًا.',
-  'A top-floor penthouse a minute from our own office, with a terrace over Sidi Gaber.':
-    'بنتهاوس بالدور الأخير على دقيقة من مكتبنا، مع تراس يطل على سيدي جابر.',
+  'A top-floor penthouse steps from Sidi Gaber station, with a terrace over the square.':
+    'بنتهاوس بالدور الأخير على خطوات من محطة سيدي جابر، وله تراس يطل على الميدان.',
   'The whole upper floor with a private entrance, three bedrooms and a 60 m² terrace on two sides.':
     'الدور الأخير بالكامل بمدخل خاص، ثلاث غرف نوم، وتراس 60 م² على جهتين.',
   'The terrace looks across the rooftops toward the sea. Two parking spaces and a storage room come with the unit.':
@@ -273,8 +263,8 @@ export const AR: Record<string, string> = {
     'دوران بالإضافة إلى السطح: ريسبشن واسع، وخمس غرف نوم، وشقة ضيوف منفصلة، وجراج.',
   'The walled garden has a shaded seating area and space for three cars.':
     'الحديقة المسورة بها جلسة مظللة ومكان لثلاث سيارات.',
-  'A covered parking space in a gated garage a minute from our office, on a monthly lease.':
-    'موقف مغطى في جراج ببوابة، على بعد دقيقة من مكتبنا، بإيجار شهري.',
+  'A covered parking space in a gated garage a minute from Sidi Gaber station, on a monthly lease.':
+    'موقف مغطى في جراج ببوابة، على بعد دقيقة من محطة سيدي جابر، بإيجار شهري.',
   'One marked space in a covered garage on 14 May Street, behind the Security Directorate.':
     'موقف محدد في جراج مغطى بشارع 14 مايو، خلف مديرية الأمن.',
   'Monthly or yearly lease, with a remote for the gate.': 'إيجار شهري أو سنوي، مع ريموت للبوابة.',
@@ -301,7 +291,7 @@ export const AR: Record<string, string> = {
   'Sky Tower Smouha': 'سكاي تاور سموحة',
   'Gleem Bay Residences': 'جليم باي ريزيدنسز',
   'Montaza Gardens': 'حدائق المنتزة',
-  'Sky Blue Developments': 'سكاي بلو للتطوير العقاري',
+  'Crestmoor Developments': 'كريستمور للتطوير العقاري',
   'Alexandria Design Studio': 'استوديو الإسكندرية للتصميم',
   'Lune Partners': 'لون بارتنرز',
   'Spring 2028': 'ربيع 2028',
@@ -407,16 +397,6 @@ export const AR: Record<string, string> = {
   // ---- Home page ------------------------------------------------------------
   'We help clients find, sell and rent apartments, villas, shops and parking spaces across Alexandria.':
     'نساعد عملاءنا في العثور على شقق وفيلات ومحلات ومواقف سيارات، وفي بيعها وتأجيرها في كل أنحاء الإسكندرية.',
-  'From our office in Sidi Gaber we pair local market knowledge with honest, unhurried advice — and a quick reply on WhatsApp.':
-    'من مكتبنا في سيدي جابر نجمع بين معرفة السوق المحلي والنصيحة الصادقة الهادئة — مع رد سريع على واتساب.',
-  'Sky Blue Real Estate is an independent property company in Sidi Gaber, Alexandria, rated 5.0 on Google by 47 clients.':
-    'سكاي بلو للعقارات شركة عقارية مستقلة في سيدي جابر بالإسكندرية، حاصلة على تقييم 5.0 على جوجل من 47 عميلًا.',
-  'We buy, sell and rent apartments, villas, shops, offices and parking spaces across Alexandria. Most of our business comes from people who know our team, met us at the office on 14 May Street, or sent us a message on WhatsApp.':
-    'نبيع ونشتري ونؤجر الشقق والفيلات والمحلات والمكاتب ومواقف السيارات في كل أنحاء الإسكندرية. معظم أعمالنا تأتي من عملاء يعرفون فريقنا، أو قابلونا في المكتب بشارع 14 مايو، أو راسلونا على واتساب.',
-  'Google rating': 'تقييم جوجل',
-  'Google reviews': 'مراجعة على جوجل',
-  'Open 10 AM–9 PM': 'مفتوح 10 صباحًا–9 مساءً',
-  'Alexandria office': 'مكتب الإسكندرية',
   'A few homes our agents are showing this week.': 'مجموعة منازل يعرضها وكلاؤنا هذا الأسبوع.',
   Services: 'خدماتنا',
   Buying: 'الشراء',
@@ -463,17 +443,11 @@ export const AR: Record<string, string> = {
   matches: 'نتائج',
 
   // ---- About page -----------------------------------------------------------
-  'Sky Blue Real Estate is an independent property company in Sidi Gaber, Alexandria. We sell, rent and advise on apartments, villas, shops, offices and parking spaces across the city.':
-    'سكاي بلو للعقارات شركة عقارية مستقلة في سيدي جابر بالإسكندرية. نبيع ونؤجر ونقدم الاستشارات في الشقق والفيلات والمحلات والمكاتب ومواقف السيارات في أنحاء المدينة.',
   'Where we are': 'أين نحن',
-  'Building 120, behind the Security Directorate, Ezbet Saad, Sidi Gaber, Alexandria. Open Saturday to Thursday 10 AM–9 PM and Friday 10 AM–6 PM. Call or message us on WhatsApp on 010 1689 2598.':
-    'عمارة 120، بعد مديرية الأمن، عزبة سعد، سيدي جابر، الإسكندرية. نفتح من السبت إلى الخميس من 10 صباحًا إلى 9 مساءً، والجمعة من 10 صباحًا إلى 6 مساءً. اتصل بنا أو راسلنا على واتساب: 010 1689 2598.',
   'How we work': 'كيف نعمل',
   'One agent leads every client from first call to handover. We price from real sales in the area, show you the costs up front, and never list a home we do not believe we can sell.':
     'يقود وسيط واحد كل عميل من أول اتصال حتى التسليم. نسعّر من مبيعات حقيقية في المنطقة، ونوضح التكاليف مقدمًا، ولا نعرض عقارًا لا نثق في بيعه.',
   'What clients say': 'ماذا يقول عملاؤنا',
-  'Rated 5.0 out of 5 from 47 Google reviews. Clients tell us about fast replies, honest advice and help from the first viewing through to moving day.':
-    'تقييم 5.0 من 5 من 47 مراجعة على جوجل. يحدثنا العملاء عن سرعة الرد، والنصيحة الصادقة، والمساعدة من أول معاينة حتى يوم الانتقال.',
   'Honest numbers': 'أرقام صادقة',
   'Every valuation comes with the sales it is based on.': 'كل تقييم تأتي معه المبيعات التي بُني عليها.',
   'Clear process': 'خطوات واضحة',
@@ -500,8 +474,6 @@ export const AR: Record<string, string> = {
   'Viewing requests and messages you send appear here.': 'تظهر هنا طلبات المعاينة والرسائل التي ترسلها.',
 
   // ---- Footer ----------------------------------------------------------------
-  'Independent real estate company in Sidi Gaber, Alexandria. Apartments and units for sale and rent, shops, offices and parking spaces.':
-    'شركة عقارية مستقلة في سيدي جابر بالإسكندرية. شقق ووحدات للبيع والإيجار، ومحلات ومكاتب ومواقف سيارات.',
   Property: 'العقارات',
   Advice: 'استشارات',
   Company: 'الشركة',
@@ -513,30 +485,14 @@ export const AR: Record<string, string> = {
   'Questions about a home, a viewing or a price? Send us a message and we will reply during opening hours.':
     'سؤال عن عقار أو معاينة أو سعر؟ أرسل لنا رسالة وسنرد عليك في ساعات العمل.',
   'Message us on WhatsApp': 'راسلنا على واتساب',
-  '© 2026 Sky Blue Real Estate. All rights reserved.': '© 2026 سكاي بلو للعقارات. جميع الحقوق محفوظة.',
+  '© 2026 Crestmoor Estates. A fictional company for this template.': '© 2026 كريستمور للعقارات. شركة خيالية لهذا القالب.',
   'Open in Google Maps': 'افتح في خرائط جوجل',
   'WhatsApp us': 'راسلنا على واتساب',
 
   // ---- Office page -----------------------------------------------------------
   'Our office': 'مكتبنا',
-  'View from the Sky Blue Real Estate office over the Sidi Gaber square, palms and streets of Alexandria under a clear blue sky':
-    'منظر من مكتب سكاي بلو للعقارات على ميدان سيدي جابر والنخيل وشوارع الإسكندرية تحت سماء زرقاء صافية',
-  'Inside the Sky Blue Real Estate office: three desks with laptops, a wide window and a red and white rug on a checkered floor':
-    'مكتب سكاي بلو للعقارات من الداخل: مكاتب عليها لابتوبات وشباك كبير وسجادة حمراء وبيضاء على أرضية مربعات',
-  'The Sky Blue Real Estate sign board with the cloud and house logo on a white wall inside the office':
-    'لوحة سكاي بلو للعقارات بشعار السحابة والبيت على حائط أبيض داخل المكتب',
-  'View over Sidi Gaber square': 'منظر على ميدان سيدي جابر',
-  'Inside the office': 'المكتب من الداخل',
-  'Our sign on the wall': 'لوحة الشركة على الحائط',
-  'The desk and seating': 'المكتب وصالة الانتظار',
-  'The Sky Blue sign': 'لوحة سكاي بلو',
   'Open photo:': 'افتح الصورة:',
-  'Our office in Sidi Gaber, Alexandria. Come in for a coffee, look at floor plans, or send us a message on WhatsApp before you visit.':
-    'مكتبنا في سيدي جابر بالإسكندرية. تعال لتشرب قهوة وتشاهد المخططات، أو راسلنا على واتساب قبل الزيارة.',
-  'Sidi Gaber office': 'مكتب سيدي جابر',
   'Find us': 'أين تجدنا',
-  'We are on 14 May Street in Sidi Gaber, in building 120 just behind the Security Directorate (مديرية الأمن). Parking spaces are available on the street and in the garage next door.':
-    'نحن في شارع 14 مايو بسيدي جابر، عمارة 120 خلف مديرية الأمن مباشرة. تتوفر مواقف سيارات في الشارع وفي الجراج المجاور.',
   'Opening hours': 'ساعات العمل',
   Saturday: 'السبت',
   Sunday: 'الأحد',
@@ -545,8 +501,6 @@ export const AR: Record<string, string> = {
   Wednesday: 'الأربعاء',
   Thursday: 'الخميس',
   Friday: 'الجمعة',
-  'Photos of our office at {address}, Alexandria. More photos and client reviews are on our Google Maps listing.':
-    'صور من مكتبنا في {address}، الإسكندرية. المزيد من الصور ومراجعات العملاء على صفحتنا في خرائط جوجل.',
 
   // ---- Forms and shared UI ----------------------------------------------------
   '(optional)': '(اختياري)',
@@ -688,8 +642,8 @@ export const AR: Record<string, string> = {
   'What are you looking for?': 'ما الذي تبحث عنه؟',
 
   // ---- Agents pages ----------------------------------------------------------
-  'Our team works from one office in Sidi Gaber, each covering the Alexandria neighbourhoods they know best. Find the right one by specialty or language.':
-    'يعمل فريقنا من مكتب واحد في سيدي جابر، وكل وسيط يغطي أحياء الإسكندرية التي يعرفها جيدًا. اعثر على الوسيط المناسب حسب التخصص أو اللغة.',
+  'Our team works from our office in Vancouver, with agents covering the Alexandria neighbourhoods they know best. Find the right one by specialty or language.':
+    'فريقنا بيشتغل من مكتبنا في فانكوفر، والوسطاء بيغطوا مناطق الإسكندرية اللي يعرفوها كويس. اختار الوسيط المناسب حسب التخصص أو اللغة.',
   'Search by name': 'ابحث بالاسم',
   Language: 'اللغة',
   'All offices': 'كل المكاتب',
@@ -788,8 +742,6 @@ export const AR: Record<string, string> = {
   // ---- Photograph captions ---------------------------------------------------
   'Two white residential towers and a low apartment block cut out against the page': 'برجان سكنيان أبيضان وعمارة منخفضة مقتطعة من خلفية الصفحة',
   'Looking up at a dark concrete grid facade': 'نظرة لأعلى على واجهة خرسانية داكنة',
-  'Sky Blue Real Estate wall sign with the cloud and house logo on a navy wall': 'لافتة سكاي بلو للعقارات بشعار السحابة والمنزل على حائط كحلي',
-  'Inside the Sky Blue Real Estate office: a desk, black leather seating and a patterned rug': 'داخل مكتب سكاي بلو للعقارات: مكتب وكراسي جلدية سوداء وسجادة منقوشة',
   'Double-height living room with a stone fireplace': 'صالة معيشة بارتفاع دورين ومدفأة حجرية',
   'Kitchen with a marble island and pendant lights': 'مطبخ بجزيرة رخامية وإضاءات معلقة',
   'Bedroom with linen bedding and a city view': 'غرفة نوم بمفروشات كتان وإطلالة على المدينة',
@@ -822,11 +774,9 @@ export const AR: Record<string, string> = {
   // ---- Live chat -------------------------------------------------------------
   'Live chat': 'دردشة مباشرة',
   'Close chat': 'إغلاق الدردشة',
-  'Replies on WhatsApp': 'نرد عليك على واتساب',
   'Hi! Tell us what you are looking for and we continue on WhatsApp.': 'أهلاً بك! قول لنا بتدور على إيه ونكمل الكلام على واتساب.',
   'Write your message': 'اكتب رسالتك',
   'Continue on WhatsApp': 'كمل على واتساب',
-  'Opens WhatsApp with your message for a direct reply.': 'تفتح واتساب برسالتك عشان يوصلك الرد مباشرة.',
   'I would like to ask about your services.': 'عايز أستفسر عن خدماتكم.',
   'Instant replies · then WhatsApp': 'ردود فورية · وبعدها واتساب',
   'Typing…': 'يكتب…',
@@ -834,4 +784,42 @@ export const AR: Record<string, string> = {
   'Apartments for sale': 'شقق للبيع',
   'Apartments for rent': 'شقق للإيجار',
   'Sell or rent my home': 'أبيع أو أجّر وحدتي',
+
+  // ---- Crestmoor Estates identity, Vancouver office ----------------------------
+  'Independent property company': 'شركة عقارات مستقلة',
+  'Suite 310, 1180 Cedar Crest Road, Vancouver, BC V6J 0A6, Canada': 'جناح 310، 1180 طريق سيدار كريست، فانكوفر، كولومبيا البريطانية V6J 0A6، كندا',
+  'Suite 310, 1180 Cedar Crest Road, Vancouver, BC V6J 0A6': 'جناح 310، 1180 طريق سيدار كريست، فانكوفر، كولومبيا البريطانية V6J 0A6',
+  'Mon–Sat 9 AM–6 PM': 'الإثنين–السبت 9 صباحًا–6 مساءً',
+  'Mon–Sat 09:00–18:00': 'الإثنين–السبت 09:00–18:00',
+  'Mon–Sat': 'الإثنين–السبت',
+  'Vancouver, British Columbia': 'فانكوفر، كولومبيا البريطانية',
+  Vancouver: 'فانكوفر',
+  'Vancouver office': 'مكتب فانكوفر',
+  'Open 9 AM–6 PM': 'مفتوح 9 صباحًا–6 مساءً',
+  'Head office': 'المكتب الرئيسي',
+  'Client rating': 'تقييم العملاء',
+  'Client reviews': 'مراجعة من العملاء',
+  'From our head office in Vancouver we pair market knowledge with honest, unhurried advice — and a quick reply on WhatsApp.': 'من مكتبنا الرئيسي في فانكوفر بنجمع بين معرفة السوق والنصيحة الصادقة من غير استعجال — ورد سريع على واتساب.',
+  'Crestmoor Estates is an independent property company with its head office in Vancouver, Canada, and a listings desk covering Alexandria.': 'كريستمور للعقارات شركة عقارات مستقلة، مقرها الرئيسي في فانكوفر بكندا، ولديها قسم عقارات بيغطي الإسكندرية.',
+  'Crestmoor Estates is an independent property company with its head office in Vancouver, Canada. We sell, rent and advise on apartments, villas, shops, offices and parking spaces across Alexandria.': 'كريستمور للعقارات شركة عقارات مستقلة، مقرها الرئيسي في فانكوفر بكندا. بنبيع ونؤجّر ونقدّم الاستشارات في الشقق والفيلات والمحلات والمكاتب ومواقف السيارات في أنحاء الإسكندرية.',
+  'We buy, sell and rent apartments, villas, shops, offices and parking spaces across Alexandria. Most of our business comes from people who know our team, meet us at the office, or send us a message on WhatsApp.': 'بنشتري ونبيع ونأجّر شقق وفيلات ومحلات ومكاتب ومواقف سيارات في الإسكندرية. أغلب شغلنا بييجي من ناس تعرف فريقنا، أو قابلتهم في المكتب، أو بعتوا لنا رسالة على واتساب.',
+  'Suite 310, 1180 Cedar Crest Road, Vancouver, BC V6J 0A6, Canada. Open Monday to Saturday 9 AM–6 PM. Call or message us on WhatsApp on +1 604 555 0163.': 'جناح 310، 1180 طريق سيدار كريست، فانكوفر، كولومبيا البريطانية V6J 0A6، كندا. نفتح من الإثنين إلى السبت من 9 صباحًا إلى 6 مساءً. اتصل بنا أو راسلنا على واتساب: +1 604 555 0163.',
+  'Rated 4.8 out of 5 from 126 client reviews. Clients tell us about fast replies, honest advice and help from the first viewing through to moving day.': 'تقييم 4.8 من 5 بناءً على 126 مراجعة من العملاء. العملاء بيحكوا عن سرعة الرد والنصيحة الصادقة والمساعدة من أول معاينة لحد يوم الانتقال.',
+  'Independent property company with its head office in Vancouver, Canada, and a listings desk covering Alexandria.': 'شركة عقارات مستقلة، مقرها الرئيسي في فانكوفر بكندا، ولديها قسم عقارات بيغطي الإسكندرية.',
+  'Our office in Vancouver, British Columbia. Come in for a coffee, look at floor plans, or send us a message on WhatsApp before you visit.': 'مكتبنا في فانكوفر بكولومبيا البريطانية. تعال تشرب قهوة وتشوف المخططات، أو راسلنا على واتساب قبل الزيارة.',
+  'Reception desk': 'ريسبشن الاستقبال',
+  'Meeting room': 'قاعة الاجتماعات',
+  'Our desks': 'مكاتبنا',
+  'Seating by the window': 'ركن الجلوس عند الشباك',
+  'The building entrance': 'مدخل المبنى',
+  'Photos of our office in Vancouver, British Columbia. Our team replies on WhatsApp during opening hours.': 'صور من مكتبنا في فانكوفر بكولومبيا البريطانية. فريقنا بيرد على واتساب في ساعات العمل.',
+  'We are at Suite 310, 1180 Cedar Crest Road in Vancouver, British Columbia. Street parking and visitor parking are available on site.': 'إحنا في جناح 310، 1180 طريق سيدار كريست في فانكوفر بكولومبيا البريطانية. فيه مواقف في الشارع ومواقف للزوار في المبنى.',
+  '9 AM–6 PM': '9 صباحًا–6 مساءً',
+  Closed: 'مغلق',
+  'Reception desk with a light wood counter and an orange accent wall in the Crestmoor Estates office': 'ريسبشن الاستقبال بمكتب كريستمور للعقارات: منضدة خشب فاتح وحائط باللون البرتقالي',
+  'Meeting room with a table and chairs beside a window looking over a harbour and mountains': 'قاعة الاجتماعات: طاولة وكراسي بجانب شباك يطل على الميناء والجبال',
+  'Desks with computers and orange chairs in the Crestmoor Estates office': 'مكاتب عليها أجهزة كمبيوتر وكراسي برتقالية في مكتب كريستمور للعقارات',
+  'Seating corner with two armchairs beside a window in the Crestmoor Estates office': 'ركن جلوس بكرسيين مريحين بجانب الشباك في مكتب كريستمور للعقارات',
+  'Glass and stone office building on a tree-lined street in Vancouver with mountains behind': 'مبنى مكاتب من الزجاج والحجر في شارع تحيط به الأشجار في فانكوفر، وفيه جبال في الخلفية',
+
 }
